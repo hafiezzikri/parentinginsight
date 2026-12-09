@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParentingInsight — Sahabat Bunda &amp; Ayah</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body>
+    <div class="hub-shell">
+      <!-- Header Profil & Banner Instagram (Khusus Halaman Utama) -->
+      <header id="globalHeader" class="hub-header"></header>
+
+      <!-- Tab Menu Utama -->
+      <nav id="globalTabNav" class="hub-tab-nav" aria-label="Menu Utama"></nav>
+
+      <!-- Konten Beranda -->
+      <main id="globalMainContent" class="hub-main">
+        <section class="home-intro-card">
+          <span class="intro-tag">Tools Gratis untuk Bunda &amp; Ayah</span>
+          <h2>Mulai dari Kebutuhan Si Kecil Hari Ini</h2>
+          <p>
+            Pilih tab di atas atau buka salah satu tools di bawah ini. Semua
+            tools inti bisa langsung dipakai gratis tanpa ribet.
+          </p>
+
+          <div class="home-quick-grid">
+            <a href="./Tools/milestone/milestone.html" class="quick-tool-tile">
+              <span class="tile-icon sage"
+                ><i class="fa-solid fa-calendar-check"></i
+              ></span>
+              <div>
+                <strong>Usia &amp; Milestone</strong>
+                <small>Cek tahap tumbuh kembang &amp; stimulasi</small>
+              </div>
+            </a>
+
+            <a href="./Tools/mpasi/mpasi.html" class="quick-tool-tile">
+              <span class="tile-icon terracotta"
+                ><i class="fa-solid fa-utensils"></i
+              ></span>
+              <div>
+                <strong>Ide Menu MPASI</strong>
+                <small>Filter usia &amp; nutrisi atau acak menu</small>
+              </div>
+            </a>
+
+            <a href="./Tools/cl/cl.html" class="quick-tool-tile">
+              <span class="tile-icon sage"
+                ><i class="fa-solid fa-clipboard-check"></i
+              ></span>
+              <div>
+                <strong>Checklist Praktis</strong>
+                <small>Tas diaper &amp; imunisasi tersimpan</small>
+              </div>
+            </a>
+
+            <a href="./Tools/calm-card/calm-card.html" class="quick-tool-tile">
+              <span class="tile-icon terracotta"
+                ><i class="fa-solid fa-heart"></i
+              ></span>
+              <div>
+                <strong>Parenting Calm Card</strong>
+                <small>Kartu reset emosi &amp; salin Story IG</small>
+              </div>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer Global -->
+      <footer id="globalFooter" class="hub-footer"></footer>
+    </div>
+
+    <!-- Toast Global -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Global JS -->
+    <script src="./assets/js/js.script"></script>
+    <script src="./assets/js/storage.js"></script>
+    <script>
+      initGlobalHub({
+        pageTitle: "ParentingInsight — Sahabat Bunda & Ayah",
+        activeKey: "home",
+        brandName: "ParentingInsight",
+        tagline: "Sahabat Bunda & Ayah",
+        subTagline: "Teman bertumbuh si Kecil tanpa drama",
+        igHandle: "@parenting.bunda",
+        igUrl: "https://instagram.com",
+        showIgBanner: true,
+      });
+    </script>
+  </body>
+</html>

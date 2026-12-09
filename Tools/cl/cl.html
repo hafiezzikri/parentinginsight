@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checklist Praktis — ParentingInsight</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Global & Feature Stylesheets -->
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/cl.css" />
+  </head>
+  <body>
+    <div class="hub-shell">
+      <!-- Header Profil -->
+      <header id="globalHeader" class="hub-header"></header>
+
+      <!-- Tab Menu Utama -->
+      <nav id="globalTabNav" class="hub-tab-nav" aria-label="Menu Utama"></nav>
+
+      <!-- Konten Checklist Praktis -->
+      <main class="hub-main">
+        <section class="tool-card">
+          <div class="tool-head">
+            <div class="tool-head-icon">
+              <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <div>
+              <h1>Checklist Praktis Si Kecil</h1>
+              <p>
+                Centang perlengkapan jalan-jalan &amp; imunisasi agar tidak ada
+                yang terlewat
+              </p>
+            </div>
+          </div>
+
+          <!-- Switcher Kategori Checklist -->
+          <div
+            id="checklistCategoryGroup"
+            class="chip-group"
+            role="group"
+            aria-label="Kategori Checklist"
+          >
+            <button type="button" class="chip active" data-list="diaper">
+              <i class="fa-solid fa-suitcase-rolling"></i> Tas Diaper
+            </button>
+            <button type="button" class="chip" data-list="imunisasi">
+              <i class="fa-solid fa-syringe"></i> Imunisasi Dasar
+            </button>
+          </div>
+
+          <!-- Ringkasan Progress -->
+          <div class="progress-box">
+            <div class="progress-meta">
+              <span id="progressText">0 dari 0 selesai</span>
+              <strong id="progressPercent">0%</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="progressBarFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Form Tambah Item Baru -->
+          <form id="addChecklistForm" class="add-item-form">
+            <input
+              type="text"
+              id="newChecklistInput"
+              class="field-input"
+              placeholder="Tambah item baru, misal: Topi bayi / Buku KIA..."
+              maxlength="90"
+              required
+            />
+            <button type="submit" class="btn-sage btn-add-inline">
+              <i class="fa-solid fa-plus"></i>
+              <span>Tambah</span>
+            </button>
+          </form>
+
+          <!-- Daftar Item Checklist -->
+          <ul id="checklistItemsContainer" class="checklist-items"></ul>
+
+          <!-- Aksi Tambahan -->
+          <div class="checklist-footer-actions">
+            <button
+              type="button"
+              id="copyChecklistBtn"
+              class="btn-outline-action"
+            >
+              <i class="fa-regular fa-copy"></i>
+              <span>Salin Daftar</span>
+            </button>
+            <button
+              type="button"
+              id="resetChecklistBtn"
+              class="btn-outline-action danger-soft"
+            >
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Reset Centang</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer Global -->
+      <footer id="globalFooter" class="hub-footer"></footer>
+    </div>
+
+    <!-- Toast Global -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Global & Feature Scripts -->
+    <script src="../../assets/js/js.script"></script>
+    <script src="../../assets/js/storage.js"></script>
+    <script src="./assets/js/cl.js"></script>
+  </body>
+</html>

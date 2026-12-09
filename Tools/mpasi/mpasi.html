@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ide Menu MPASI — ParentingInsight</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Global & Feature Stylesheets -->
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <link rel="stylesheet" href="/Tools/mpasi/assets/css/mpasi.css" />
+  </head>
+  <body>
+    <div class="hub-shell">
+      <!-- Header Profil (Banner IG tidak tampil di sub-halaman) -->
+      <header id="globalHeader" class="hub-header"></header>
+
+      <!-- Tab Menu Utama -->
+      <nav id="globalTabNav" class="hub-tab-nav" aria-label="Menu Utama"></nav>
+
+      <!-- Konten Ide Menu MPASI -->
+      <main class="hub-main">
+        <section class="tool-card">
+          <div class="tool-head">
+            <div class="tool-head-icon terracotta-icon">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div>
+              <h1>Ide Menu MPASI Harian</h1>
+              <p>
+                Pilih usia &amp; fokus gizi atau acak menu saat lagi bingung
+                masak
+              </p>
+            </div>
+          </div>
+
+          <!-- Filter Rentang Usia -->
+          <div class="filter-block">
+            <span class="filter-caption">Rentang Usia</span>
+            <div
+              id="ageChipGroup"
+              class="chip-group"
+              role="group"
+              aria-label="Filter Usia MPASI"
+            >
+              <button type="button" class="chip active" data-age="all">
+                Semua Usia
+              </button>
+              <button type="button" class="chip" data-age="6-8">
+                6–8 Bulan
+              </button>
+              <button type="button" class="chip" data-age="9-11">
+                9–11 Bulan
+              </button>
+              <button type="button" class="chip" data-age="12+">
+                12+ Bulan
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Fokus Nutrisi -->
+          <div class="filter-block">
+            <span class="filter-caption">Fokus Kebutuhan</span>
+            <div
+              id="goalChipGroup"
+              class="chip-group"
+              role="group"
+              aria-label="Filter Fokus MPASI"
+            >
+              <button type="button" class="chip active" data-goal="all">
+                Semua Fokus
+              </button>
+              <button type="button" class="chip" data-goal="zat-besi">
+                Tinggi Zat Besi
+              </button>
+              <button type="button" class="chip" data-goal="bb-booster">
+                BB Booster
+              </button>
+              <button type="button" class="chip" data-goal="anti-gtm">
+                Anti GTM
+              </button>
+            </div>
+          </div>
+
+          <!-- Tombol Acak Menu -->
+          <div class="mpasi-toolbar">
+            <button type="button" id="randomRecipeBtn" class="btn-terracotta">
+              <i class="fa-solid fa-shuffle"></i>
+              <span>Acak Ide Menu Sekarang</span>
+            </button>
+            <span id="recipeCountLabel" class="mpasi-count"></span>
+          </div>
+
+          <!-- Highlight Menu Acak -->
+          <div id="pickedRecipeBox" class="picked-recipe-card hidden"></div>
+
+          <!-- Daftar Menu Sesuai Filter -->
+          <div id="mpasiListGrid" class="mpasi-grid"></div>
+        </section>
+      </main>
+
+      <!-- Footer Global -->
+      <footer id="globalFooter" class="hub-footer"></footer>
+    </div>
+
+    <!-- Toast Global -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Global & Feature Scripts -->
+    <script src="../../assets/js/js.script"></script>
+    <script src="../../assets/js/storage.js"></script>
+    <script src="/Tools/mpasi/assets/js/mpasi.js"></script>
+  </body>
+</html>

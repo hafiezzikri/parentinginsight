@@ -1,0 +1,655 @@
+/* =========================================================
+   1. DESIGN TOKENS (Krem Hangat, Sage Green & Terracotta)
+========================================================= */
+:root {
+  --bg-page: #f6f4ee;
+  --bg-card: #ffffff;
+  --bg-soft: #faf9f5;
+  --bg-pill-bar: #efece4;
+
+  --sage: #4f6f5e;
+  --sage-dark: #3b5547;
+  --sage-soft: #e7efea;
+
+  --terracotta: #d97a54;
+  --terracotta-dark: #bc613c;
+  --terracotta-soft: #fdf0ea;
+
+  --ink: #1f262e;
+  --muted: #646e78;
+  --line: #e6e2d8;
+
+  --shadow-card: 0 4px 16px rgba(31, 38, 46, 0.05);
+  --shadow-shell: 0 12px 34px rgba(31, 38, 46, 0.08);
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+}
+
+/* =========================================================
+   2. RESET & BASE TYPOGRAPHY
+========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family:
+    "Nunito",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   3. HUB SHELL (MOBILE-FIRST -> TABLET -> DESKTOP)
+========================================================= */
+.hub-shell {
+  width: 100%;
+  max-width: 540px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 640px) {
+  .hub-shell {
+    max-width: 780px;
+    margin: 18px auto;
+    min-height: calc(100vh - 36px);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-shell);
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 1040px) {
+  .hub-shell {
+    max-width: 1060px;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "sidebar nav"
+      "sidebar main"
+      "sidebar footer";
+  }
+}
+
+/* =========================================================
+   4. HEADER PROFIL & BANNER INSTAGRAM
+========================================================= */
+.hub-header {
+  background: var(--bg-card);
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 1040px) {
+  .hub-header {
+    grid-area: sidebar;
+    border-bottom: none;
+    border-right: 1px solid var(--line);
+    padding: 24px 20px;
+  }
+}
+
+.profile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: linear-gradient(135deg, var(--terracotta), var(--sage));
+  flex-shrink: 0;
+}
+
+.profile-avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-row h1,
+.brand-row h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.verified-dot {
+  color: var(--sage);
+  font-size: 0.95rem;
+}
+
+.profile-sub {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.profile-tag {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.share-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease;
+}
+
+.share-icon-btn:hover {
+  border-color: var(--sage);
+}
+
+.ig-strip {
+  margin-top: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ig-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ig-mini-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-sm);
+  background: var(--terracotta-soft);
+  color: var(--terracotta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ig-strip strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.ig-strip span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.ig-follow-btn {
+  text-decoration: none;
+  background: var(--terracotta);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 8px 13px;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.ig-follow-btn:hover {
+  background: var(--terracotta-dark);
+}
+
+/* =========================================================
+   5. TAB NAVIGASI BERIKON (MODEL CAPTURE 2)
+========================================================= */
+.hub-tab-nav {
+  background: var(--bg-card);
+  padding: 10px 14px 12px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+@media (min-width: 1040px) {
+  .hub-tab-nav {
+    grid-area: nav;
+    padding: 14px 22px;
+  }
+}
+
+.tab-strip {
+  background: var(--bg-pill-bar);
+  padding: 5px;
+  border-radius: var(--r-md);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(68px, 1fr));
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.hub-tab {
+  position: relative;
+  text-decoration: none;
+  color: var(--muted);
+  background: transparent;
+  border-radius: 12px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.hub-tab i {
+  font-size: 1rem;
+}
+
+.hub-tab:hover {
+  color: var(--ink);
+}
+
+.hub-tab.active {
+  background: var(--bg-card);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(31, 38, 46, 0.07);
+}
+
+.hub-tab.active i {
+  color: var(--sage);
+}
+
+.tab-dot {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--terracotta);
+}
+
+/* =========================================================
+   6. MAIN AREA, HOME TILES & FOOTER
+========================================================= */
+.hub-main {
+  flex: 1;
+  padding: 18px 16px 28px;
+}
+
+@media (min-width: 1040px) {
+  .hub-main {
+    grid-area: main;
+    padding: 24px;
+  }
+}
+
+.home-intro-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 20px 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.intro-tag {
+  display: inline-block;
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  margin-bottom: 8px;
+}
+
+.home-intro-card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+.home-intro-card > p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.home-quick-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .home-quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.quick-tool-tile {
+  text-decoration: none;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.quick-tool-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--sage);
+}
+
+.tile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.tile-icon.sage {
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+}
+
+.tile-icon.terracotta {
+  background: var(--terracotta-soft);
+  color: var(--terracotta);
+}
+
+.quick-tool-tile strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.quick-tool-tile small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.hub-footer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--line);
+  padding: 16px 18px 24px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (min-width: 1040px) {
+  .hub-footer {
+    grid-area: footer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+  }
+}
+
+.hub-footer strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.84rem;
+  margin-bottom: 4px;
+}
+
+.footer-disclaimer {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.footer-creator-link {
+  display: inline-block;
+  margin-top: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--sage-dark);
+}
+
+@media (min-width: 1040px) {
+  .footer-creator-link {
+    margin-top: 0;
+  }
+}
+
+/* =========================================================
+   7. SHARED TOOL CARD, FORM, CHIP, BUTTON & TOAST
+========================================================= */
+.tool-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 20px 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.tool-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tool-head-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.tool-head h1 {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+}
+
+.tool-head p {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.field-group {
+  margin-bottom: 14px;
+}
+
+.field-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.field-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(79, 111, 94, 0.12);
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--muted);
+  padding: 6px 13px;
+  border-radius: var(--r-pill);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--sage);
+  color: #ffffff;
+  border-color: var(--sage);
+}
+
+.btn-sage {
+  width: 100%;
+  border: none;
+  border-radius: var(--r-md);
+  padding: 13px 18px;
+  background: var(--sage);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    background-color 0.16s ease,
+    transform 0.12s ease;
+}
+
+.btn-sage:hover {
+  background: var(--sage-dark);
+}
+
+.btn-sage:active {
+  transform: scale(0.99);
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  z-index: 200;
+  box-shadow: var(--shadow-shell);
+}

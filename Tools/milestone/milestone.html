@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator Usia &amp; Milestone — ParentingInsight</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Global & Feature Stylesheets -->
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <link rel="stylesheet" href="/Tools/milestone/assets/css/milestone.css" />
+  </head>
+  <body>
+    <div class="hub-shell">
+      <!-- Header Profil & Sapaan Instagram -->
+      <header id="globalHeader" class="hub-header"></header>
+
+      <!-- Tab Menu Utama -->
+      <nav id="globalTabNav" class="hub-tab-nav" aria-label="Menu Utama"></nav>
+
+      <!-- Konten Kalkulator Usia & Milestone -->
+      <main class="hub-main">
+        <section class="tool-card">
+          <div class="tool-head">
+            <div class="tool-head-icon">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div>
+              <h1>Kalkulator Usia &amp; Milestone</h1>
+              <p>Cek tahap tumbuh kembang &amp; ide stimulasi si Kecil</p>
+            </div>
+          </div>
+
+          <form id="milestoneForm">
+            <div class="field-group">
+              <label for="childNameInput"
+                >Nama Panggilan Si Kecil (Opsional)</label
+              >
+              <input
+                type="text"
+                id="childNameInput"
+                class="field-input"
+                placeholder="Contoh: Kenzo / Aisyah"
+                maxlength="40"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="childDobInput">Tanggal Lahir Si Kecil</label>
+              <input
+                type="date"
+                id="childDobInput"
+                class="field-input"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn-sage">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Lihat Tahap Tumbuh Kembang</span>
+            </button>
+          </form>
+
+          <!-- Hasil Perhitungan -->
+          <div id="milestoneResultBox" class="milestone-result hidden">
+            <div class="age-hero-box">
+              <span id="stageBadge" class="age-stage-badge"></span>
+              <div id="ageMainDisplay" class="age-main-text"></div>
+              <div id="ageMetricsDisplay" class="age-sub-metrics"></div>
+            </div>
+
+            <div class="info-panel">
+              <h2>
+                <i class="fa-solid fa-seedling"></i> Milestone Umum di Usia Ini
+              </h2>
+              <ul id="milestoneList" class="milestone-checklist"></ul>
+            </div>
+
+            <div class="info-panel stimulasi-panel">
+              <h2>
+                <i class="fa-solid fa-lightbulb"></i> Ide Stimulasi Harian
+              </h2>
+              <p id="stimulationText" class="stimulasi-text"></p>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" id="copySummaryBtn" class="btn-copy-soft">
+                <i class="fa-regular fa-copy"></i>
+                <span>Salin Ringkasan</span>
+              </button>
+              <button
+                type="button"
+                id="clearChildDataBtn"
+                class="btn-reset-soft"
+              >
+                Hapus Data Tersimpan
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer Global -->
+      <footer id="globalFooter" class="hub-footer"></footer>
+    </div>
+
+    <!-- Toast Global -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Global & Feature Scripts -->
+    <script src="../../assets/js/js.script"></script>
+    <script src="../../assets/js/storage.js"></script>
+    <script src="/Tools/milestone/assets/js/milestone.js"></script>
+  </body>
+</html>
