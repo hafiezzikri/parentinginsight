@@ -13,9 +13,9 @@
     },
     {
       id: "bk-02",
-      category: "mpasi",
+      category: "parenting",
       categoryLabel: "Parenting",
-      tone: "tone-terracotta",
+      tone: "tone-sage",
       title: "PARENTING NOTES ISLAMIC PARENTING @ayahberkisah",
       author: "Rekomendasi ParentingInsight",
       priceLabel: "IDR 29.000",
@@ -24,10 +24,10 @@
     },
     {
       id: "bk-03",
-      category: "Parenting",
+      category: "parenting",
       categoryLabel: "Parenting",
-      tone: "tone-warm",
-      title: "MParenting With Love: Strategi Parenting yang Efektif",
+      tone: "tone-sage",
+      title: "Parenting With Love: Strategi Parenting yang Efektif",
       author: "Rekomendasi ParentingInsight",
       priceLabel: "IDR 99.000",
       earnLabel: "",
@@ -37,8 +37,8 @@
       id: "bk-04",
       category: "parenting",
       categoryLabel: "Parenting",
-      tone: "tone-slate",
-      title: "Parenting Menyenangkans",
+      tone: "tone-sage",
+      title: "Parenting Menyenangkan",
       author: "Rekomendasi ParentingInsight",
       priceLabel: "IDR 10.000",
       earnLabel: "",
@@ -48,7 +48,7 @@
       id: "bk-05",
       category: "parenting",
       categoryLabel: "Parenting",
-      tone: "tone-slate",
+      tone: "tone-sage",
       title: "Positive Parenting",
       author: "Rekomendasi ParentingInsight",
       priceLabel: "IDR 50.000",
@@ -95,7 +95,7 @@
         const btnClass = hasLink
           ? "btn-catalog-action"
           : "btn-catalog-action is-pending";
-        const btnText = hasLink ? "Buka di Lynk.id" : "Link Segera Hadir";
+        const btnText = hasLink ? "Beli disini" : "Link Segera Hadir";
 
         return `
           <article class="catalog-book-card">
