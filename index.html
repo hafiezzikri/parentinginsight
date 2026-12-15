@@ -42,9 +42,9 @@
 
           <div class="home-quick-grid">
             <a href="Tools/milestone/milestone.html" class="quick-tool-tile">
-              <span class="tile-icon sage"
-                ><i class="fa-solid fa-calendar-check"></i
-              ></span>
+              <span class="tile-icon sage" aria-hidden="true">
+                <i class="fa-solid fa-calendar-check"></i>
+              </span>
               <div>
                 <strong>Usia &amp; Milestone</strong>
                 <small>Cek tahap tumbuh kembang &amp; stimulasi</small>
@@ -52,9 +52,9 @@
             </a>
 
             <a href="Tools/mpasi/mpasi.html" class="quick-tool-tile">
-              <span class="tile-icon terracotta"
-                ><i class="fa-solid fa-utensils"></i
-              ></span>
+              <span class="tile-icon terracotta" aria-hidden="true">
+                <i class="fa-solid fa-utensils"></i>
+              </span>
               <div>
                 <strong>Ide Menu MPASI</strong>
                 <small>Filter usia &amp; nutrisi atau acak menu</small>
@@ -62,9 +62,9 @@
             </a>
 
             <a href="Tools/cl/cl.html" class="quick-tool-tile">
-              <span class="tile-icon sage"
-                ><i class="fa-solid fa-clipboard-check"></i
-              ></span>
+              <span class="tile-icon sage" aria-hidden="true">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </span>
               <div>
                 <strong>Checklist Praktis</strong>
                 <small>Tas diaper &amp; imunisasi tersimpan</small>
@@ -72,12 +72,25 @@
             </a>
 
             <a href="Tools/calm-card/calm-card.html" class="quick-tool-tile">
-              <span class="tile-icon terracotta"
-                ><i class="fa-solid fa-heart"></i
-              ></span>
+              <span class="tile-icon terracotta" aria-hidden="true">
+                <i class="fa-solid fa-heart"></i>
+              </span>
               <div>
                 <strong>Parenting Calm Card</strong>
                 <small>Kartu reset emosi &amp; salin Story IG</small>
+              </div>
+            </a>
+
+            <a
+              href="Tools/pilihan-bunda/pilihan-bunda.html"
+              class="quick-tool-tile"
+            >
+              <span class="tile-icon sage" aria-hidden="true">
+                <i class="fa-solid fa-bag-shopping"></i>
+              </span>
+              <div>
+                <strong>Pilihan Bunda</strong>
+                <small>Kurasi perlengkapan &amp; vitamin paling dicari</small>
               </div>
             </a>
           </div>
@@ -95,15 +108,19 @@
     <script src="assets/js/js.script"></script>
     <script src="assets/js/storage.js"></script>
     <script>
-      initGlobalHub({
-        pageTitle: "ParentingInsight — Sahabat Bunda & Ayah",
-        activeKey: "home",
-        brandName: "ParentingInsight",
-        tagline: "Sahabat Bunda & Ayah",
-        subTagline: "Teman bertumbuh si Kecil tanpa drama",
-        igHandle: "@pareinsight",
-        igUrl: "https://www.instagram.com/pareinsight",
-        showIgBanner: true,
+      document.addEventListener("DOMContentLoaded", function () {
+        if (typeof window.initGlobalHub === "function") {
+          window.initGlobalHub({
+            pageTitle: "ParentingInsight — Sahabat Bunda & Ayah",
+            activeKey: "home",
+            brandName: "ParentingInsight",
+            tagline: "Sahabat Bunda & Ayah",
+            subTagline: "Teman bertumbuh si Kecil tanpa drama",
+            igHandle: "@pareinsight",
+            igUrl: "https://www.instagram.com/pareinsight",
+            showIgBanner: true,
+          });
+        }
       });
     </script>
   </body>
