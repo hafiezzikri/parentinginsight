@@ -4,13 +4,13 @@
   const rootPrefix = inSubTool ? '../../' : './';
 
   // Konfigurasi 6 tab utama sesuai struktur folder Tools/<nama>/<nama>.html
- const HUB_TABS = [
+  const HUB_TABS = [
     { key: 'milestone', label: 'Usia', icon: 'fa-baby', path: 'Tools/milestone/milestone.html', dot: false },
     { key: 'mpasi', label: 'MPASI', icon: 'fa-utensils', path: 'Tools/mpasi/mpasi.html', dot: false },
     { key: 'cl', label: 'Checklist', icon: 'fa-list-check', path: 'Tools/cl/cl.html', dot: false },
     { key: 'calm', label: 'Calm', icon: 'fa-heart', path: 'Tools/calm-card/calm-card.html', dot: false },
     { key: 'ebook', label: 'E-Book', icon: 'fa-book-open', path: 'Tools/ebook/ebook.html', dot: true },
-    { key: 'racun', label: 'Racun', icon: 'fa-bag-shopping', path: 'Tools/racun-ig/racun-ig.html', dot: true }
+    { key: 'pilihan-bunda', label: 'Pilihan Bunda', icon: 'fa-bag-shopping', path: 'Tools/pilihan-bunda/pilihan-bunda.html', dot: true }
   ];
 
   window.getRootPrefix = function () {
