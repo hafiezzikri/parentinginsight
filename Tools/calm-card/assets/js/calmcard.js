@@ -94,6 +94,31 @@
   let filteredCards = [];
   let currentCard = null;
 
+  function safeEscapeHtml(value) {
+    if (typeof window.escapeHtml === "function") {
+      return window.escapeHtml(value);
+    }
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeCopyText(text, successMessage) {
+    if (typeof window.copyToClipboard === "function") {
+      window.copyToClipboard(text, successMessage);
+      return;
+    }
+    if (
+      navigator.clipboard &&
+      typeof navigator.clipboard.writeText === "function"
+    ) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  }
+
   function getFilteredCards() {
     if (activeMood === "all") return CALM_CARDS.slice();
     return CALM_CARDS.filter((card) => card.mood === activeMood);
@@ -131,10 +156,10 @@
           <button
             type="button"
             class="calm-mini-card${selectedClass}"
-            data-id="${window.escapeHtml(card.id)}"
+            data-id="${safeEscapeHtml(card.id)}"
           >
-            <span class="calm-mini-tag">${window.escapeHtml(card.moodLabel)}</span>
-            <div class="calm-mini-quote">${window.escapeHtml(card.affirmation)}</div>
+            <span class="calm-mini-tag">${safeEscapeHtml(card.moodLabel)}</span>
+            <div class="calm-mini-quote">${safeEscapeHtml(card.affirmation)}</div>
           </button>
         `;
       })
@@ -237,10 +262,7 @@
     if (copyStoryBtn) {
       copyStoryBtn.addEventListener("click", () => {
         if (!currentCard) return;
-        window.copyToClipboard(
-          formatForStory(currentCard),
-          "Teks Story IG disalin!",
-        );
+        safeCopyText(formatForStory(currentCard), "Teks Story IG disalin!");
       });
     }
 
@@ -248,10 +270,7 @@
     if (copyNoteBtn) {
       copyNoteBtn.addEventListener("click", () => {
         if (!currentCard) return;
-        window.copyToClipboard(
-          formatForNote(currentCard),
-          "Catatan Calm Card disalin!",
-        );
+        safeCopyText(formatForNote(currentCard), "Catatan Calm Card disalin!");
       });
     }
   });
