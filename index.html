@@ -24,13 +24,9 @@
   </head>
   <body>
     <div class="hub-shell">
-      <!-- Header Profil & Banner Instagram (Khusus Halaman Utama) -->
       <header id="globalHeader" class="hub-header"></header>
-
-      <!-- Tab Menu Utama -->
       <nav id="globalTabNav" class="hub-tab-nav" aria-label="Menu Utama"></nav>
 
-      <!-- Konten Beranda -->
       <main id="globalMainContent" class="hub-main">
         <section class="home-intro-card">
           <span class="intro-tag">Tools Gratis untuk Bunda &amp; Ayah</span>
@@ -84,31 +80,36 @@
         </section>
       </main>
 
-      <!-- Footer Global -->
       <footer id="globalFooter" class="hub-footer"></footer>
     </div>
 
-    <!-- Toast Global -->
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-    <!-- Global JS -->
-    <script src="assets/js/js.script"></script>
+    <!-- Global JS (sesuaikan ekstensi jika file kamu memang bernama js.script tanpa .js) -->
     <script src="assets/js/storage.js"></script>
+    <script src="assets/js/js.script"></script>
     <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        if (typeof window.initGlobalHub === "function") {
-          window.initGlobalHub({
-            pageTitle: "ParentingInsight — Sahabat Bunda & Ayah",
-            activeKey: "home",
-            brandName: "ParentingInsight",
-            tagline: "Sahabat Bunda & Ayah",
-            subTagline: "Teman bertumbuh si Kecil tanpa drama",
-            igHandle: "@pareinsight",
-            igUrl: "https://www.instagram.com/pareinsight",
-            showIgBanner: true,
-          });
+      (function bootHub() {
+        function run() {
+          if (typeof window.initGlobalHub === "function") {
+            window.initGlobalHub({
+              pageTitle: "ParentingInsight — Sahabat Bunda & Ayah",
+              activeKey: "home",
+              brandName: "ParentingInsight",
+              tagline: "Sahabat Bunda & Ayah",
+              subTagline: "Teman bertumbuh si Kecil tanpa drama",
+              igHandle: "@pareinsight",
+              igUrl: "https://www.instagram.com/pareinsight",
+              showIgBanner: true,
+            });
+          }
         }
-      });
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", run);
+        } else {
+          run();
+        }
+      })();
     </script>
   </body>
 </html>
