@@ -1,0 +1,111 @@
+window.PI_SEED_DATA = {
+  mpasi: [
+    {
+      age: "6-8",
+      goal: "iron",
+      goalLabel: "Tinggi Zat Besi",
+      title: "Puree Hati Ayam & Labu Kuning",
+      desc: "Blender halus hati ayam rebus, labu kuning, santan encer, dan EVOO.",
+    },
+    {
+      age: "6-8",
+      goal: "bb",
+      goalLabel: "BB Booster",
+      title: "Bubur Alpukat & Kaldu Daging",
+      desc: "Campur kuning telur matang dengan kaldu sapi hangat lalu aduk alpukat.",
+    },
+    {
+      age: "9-11",
+      goal: "iron",
+      goalLabel: "Tinggi Zat Besi",
+      title: "Tim Saring Daging Sapi & Bayam",
+      desc: "Nasi tim bertekstur naik-kelas dengan daging cincang dan bayam.",
+    },
+    {
+      age: "9-11",
+      goal: "gtm",
+      goalLabel: "Anti GTM",
+      title: "Bola Ikan Kembung & Kentang",
+      desc: "Finger food lembut agar mudah digenggam si Kecil.",
+    },
+    {
+      age: "12+",
+      goal: "bb",
+      goalLabel: "BB Booster",
+      title: "Nasi Mentega, Telur & Keju",
+      desc: "Tumis telur dengan unsalted butter, aduk nasi hangat, beri keju parut.",
+    },
+    {
+      age: "12+",
+      goal: "gtm",
+      goalLabel: "Anti GTM",
+      title: "Sup Makaroni Ayam Jagung",
+      desc: "Kuah kaldu ayam gurih dengan wortel, jagung manis, dan makaroni empuk.",
+    },
+  ],
+  checklist: {
+    diaper: [
+      { id: "d1", text: "Popok cadangan (3–4 pcs)", done: false },
+      { id: "d2", text: "Tisu basah & tisu kering", done: false },
+      { id: "d3", text: "Krim ruam popok", done: false },
+      { id: "d4", text: "Baju ganti 2 set", done: false },
+    ],
+    immunization: [
+      { id: "i1", text: "Buku KIA / catatan imunisasi", done: false },
+      { id: "i2", text: "Fotokopi KK / identitas", done: false },
+      { id: "i3", text: "Gendongan & kain penutup", done: false },
+    ],
+  },
+  calmCards: [
+    {
+      code: "CC-01",
+      situation: "tantrum",
+      label: "Lagi Tantrum",
+      quote: "Anak tidak sedang melawan—ia sedang kewalahan oleh emosi.",
+      pause: "Tarik napas 4 detik, buang 6 detik, turunkan bahu.",
+      say: "Bunda/Ayah ada di sini. Kita tenangkan dulu pelan-pelan.",
+    },
+    {
+      code: "CC-02",
+      situation: "gtm",
+      label: "Drama Makan / GTM",
+      quote: "Tugas orang tua menyiapkan menu; tugas anak mengatur porsinya.",
+      pause: "Singkirkan gawai dan beri jeda 15 menit tanpa paksaan.",
+      say: "Tidak apa-apa kalau cuma dua suap hari ini.",
+    },
+    {
+      code: "CC-03",
+      situation: "sleep",
+      label: "Drama Tidur",
+      quote: "Konsistensi menenangkan lebih kuat daripada durasi menimang.",
+      pause: "Redupkan lampu dan pakai suara pelan berulang.",
+      say: "Waktunya tubuh istirahat, Bunda temani.",
+    },
+  ],
+  ebooks: [
+    {
+      title: "Parenting Positif & Komunikasi Hangat",
+      category: "Parenting",
+      price: "IDR 12.000",
+      url: "#",
+    },
+    {
+      title: "Panduan MPASI Anti GTM Praktis",
+      category: "MPASI & Gizi",
+      price: "IDR 29.000",
+      url: "#",
+    },
+    {
+      title: "Menghadapi Tantrum Tanpa Teriak",
+      category: "Emosi & Drama",
+      price: "IDR 19.000",
+      url: "#",
+    },
+    {
+      title: "Rutin Tidur Anak Usia 0–3 Tahun",
+      category: "Parenting",
+      price: "IDR 15.000",
+      url: "#",
+    },
+  ],
+};

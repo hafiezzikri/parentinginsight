@@ -1,0 +1,58 @@
+<!-- pages/milestone.html -->
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Usia & Milestone</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/hub.css" />
+  </head>
+  <body>
+    <div class="hub-shell">
+      <header id="globalHeader" class="hub-header"></header>
+      <nav id="globalTabNav" class="hub-tab-nav"></nav>
+      <main class="hub-main">
+        <div class="tool-banner">
+          <i class="fa-solid fa-baby"></i> Kalkulator Usia & Milestone
+        </div>
+        <label
+          >Tanggal Lahir Si Kecil
+          <input
+            type="date"
+            id="dob"
+            style="
+              display: block;
+              margin: 8px 0 12px;
+              padding: 10px;
+              border-radius: 12px;
+              border: 1px solid var(--border);
+            "
+        /></label>
+        <div id="ageOut" class="item-card">
+          Pilih tanggal lahir untuk melihat usia & stimulasi.
+        </div>
+      </main>
+      <footer id="globalFooter" class="hub-footer"></footer>
+    </div>
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/hub.js"></script>
+    <script>
+      initHub({ activeKey: "milestone" });
+      dob.onchange = () => {
+        const d = new Date(dob.value);
+        if (isNaN(d)) return;
+        const m = Math.max(
+          0,
+          (new Date().getFullYear() - d.getFullYear()) * 12 +
+            (new Date().getMonth() - d.getMonth()),
+        );
+        ageOut.innerHTML = `<strong>Usia: ~${m} bulan</strong><p style="margin:6px 0 0;color:var(--muted);">${m < 6 ? "Kontak mata, tummy time singkat, respons suara." : m < 12 ? "Duduk mandiri, merangkak, finger food, babbling." : "Jalan bertahap, pahami instruksi sederhana, makan bersama keluarga."}</p>`;
+      };
+    </script>
+  </body>
+</html>

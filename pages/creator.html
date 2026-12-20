@@ -1,0 +1,57 @@
+<!-- pages/creator.html -->
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Mode Kreator</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/hub.css" />
+  </head>
+  <body>
+    <div class="hub-shell">
+      <header id="globalHeader" class="hub-header"></header>
+      <nav id="globalTabNav" class="hub-tab-nav"></nav>
+      <main class="hub-main">
+        <div class="tool-banner">
+          <i class="fa-solid fa-sliders"></i> Mode Kreator (Lokal)
+        </div>
+        <form id="bookForm" class="item-card" style="display: grid; gap: 8px">
+          <strong>Tambah E-Book ke Storage</strong>
+          <input id="bTitle" required placeholder="Judul e-book" />
+          <input id="bCat" required placeholder="Kategori (mis: Parenting)" />
+          <input id="bPrice" required placeholder="Harga (mis: IDR 25.000)" />
+          <button class="btn-primary" type="submit">Simpan</button>
+        </form>
+        <button id="resetBtn" class="btn-secondary" style="margin-top: 12px">
+          Reset Semua Data ke Seed Awal
+        </button>
+      </main>
+      <footer id="globalFooter" class="hub-footer"></footer>
+    </div>
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/hub.js"></script>
+    <script>
+      initHub({ pageTitle: "Mode Kreator" });
+      bookForm.onsubmit = (e) => {
+        e.preventDefault();
+        PIStorage.addEbook({
+          title: bTitle.value.trim(),
+          category: bCat.value.trim(),
+          price: bPrice.value.trim(),
+          url: "#",
+        });
+        bookForm.reset();
+        showToast("E-Book tersimpan!");
+      };
+      resetBtn.onclick = () => {
+        PIStorage.resetAll();
+        showToast("Data direset ke seed awal!");
+      };
+    </script>
+  </body>
+</html>

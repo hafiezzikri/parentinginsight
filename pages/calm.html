@@ -1,0 +1,45 @@
+<!-- pages/calm.html -->
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Calm Card</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/hub.css" />
+  </head>
+  <body>
+    <div class="hub-shell">
+      <header id="globalHeader" class="hub-header"></header>
+      <nav id="globalTabNav" class="hub-tab-nav"></nav>
+      <main class="hub-main">
+        <div class="tool-banner">
+          <i class="fa-solid fa-heart"></i> Parenting Calm Card
+        </div>
+        <button id="nextCard" class="btn-primary">Tarik Kartu Lain</button>
+        <div id="cardBox" class="item-card" style="margin-top: 12px"></div>
+      </main>
+      <footer id="globalFooter" class="hub-footer"></footer>
+    </div>
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/hub.js"></script>
+    <script>
+      initHub({ activeKey: "calm" });
+      let idx = 0;
+      const cards = PI_SEED_DATA.calmCards;
+      function show() {
+        const c = cards[idx % cards.length];
+        cardBox.innerHTML = `<span class="badge-sage">${esc(c.label)}</span><h3 style="margin:8px 0;">"${esc(c.quote)}"</h3><p><b>Jeda:</b> ${esc(c.pause)}</p><p><b>Kalimat:</b> ${esc(c.say)}</p><button class="btn-secondary" onclick="copyText('${esc(c.quote)}', 'Kartu disalin!')">Salin Story IG</button>`;
+      }
+      nextCard.onclick = () => {
+        idx++;
+        show();
+      };
+      show();
+    </script>
+  </body>
+</html>

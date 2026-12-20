@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checklist — ParentingInsight</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/hub.css" />
+  </head>
+  <body>
+    <div class="hub-shell">
+      <header id="globalHeader" class="hub-header"></header>
+      <nav id="globalTabNav" class="hub-tab-nav"></nav>
+      <main class="hub-main">
+        <div class="tool-banner">
+          <i class="fa-solid fa-clipboard-check"></i> Checklist Praktis Si Kecil
+        </div>
+        <div id="catChips" class="chip-group">
+          <button class="chip active" data-cat="diaper">Tas Diaper</button>
+          <button class="chip" data-cat="immunization">Imunisasi Dasar</button>
+        </div>
+        <p id="progressText" style="font-weight: 700"></p>
+        <form id="addForm" style="display: flex; gap: 8px; margin-bottom: 12px">
+          <input
+            id="itemInput"
+            required
+            placeholder="Tambah item baru..."
+            style="
+              flex: 1;
+              padding: 10px 12px;
+              border-radius: 12px;
+              border: 1px solid var(--border);
+            "
+          />
+          <button class="btn-primary" type="submit">Tambah</button>
+        </form>
+        <div id="listBox"></div>
+        <div style="display: flex; gap: 8px; margin-top: 12px">
+          <button id="resetCheck" class="btn-secondary">Reset Centang</button>
+        </div>
+      </main>
+      <footer id="globalFooter" class="hub-footer"></footer>
+    </div>
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/hub.js"></script>
+    <script>
+      initHub({
+        pageTitle: "Checklist — ParentingInsight",
+        activeKey: "checklist",
+      });
+      let cat = "diaper";
+      function render() {
+        const items = PIStorage.getChecklist(cat);
+        const done = items.filter((i) => i.done).length;
+        progressText.textContent = `${done} dari ${items.length} selesai`;
+        listBox.innerHTML = items
+          .map(
+            (i) => `
+        <label class="check-row ${i.done ? "done" : ""}">
+          <span style="display:flex;align-items:center;gap:10px;">
+            <input type="checkbox" ${i.done ? "checked" : ""} onchange="toggleItem('${i.id}')" />
+            <span>${esc(i.text)}</span>
+          </span>
+        </label>`,
+          )
+          .join("");
+      }
+      window.toggleItem = (id) => {
+        const items = PIStorage.getChecklist(cat).map((i) =>
+          i.id === id ? { ...i, done: !i.done } : i,
+        );
+        PIStorage.setChecklist(cat, items);
+        render();
+      };
+      addForm.onsubmit = (e) => {
+        e.preventDefault();
+        const items = PIStorage.getChecklist(cat);
+        items.push({
+          id: "c" + Date.now(),
+          text: itemInput.value.trim(),
+          done: false,
+        });
+        PIStorage.setChecklist(cat, items);
+        itemInput.value = "";
+        render();
+      };
+      resetCheck.onclick = () => {
+        PIStorage.setChecklist(
+          cat,
+          PIStorage.getChecklist(cat).map((i) => ({ ...i, done: false })),
+        );
+        render();
+      };
+      catChips.onclick = (e) => {
+        if (!e.target.dataset.cat) return;
+        cat = e.target.dataset.cat;
+        [...catChips.children].forEach((b) =>
+          b.classList.toggle("active", b === e.target),
+        );
+        render();
+      };
+      render();
+    </script>
+  </body>
+</html>

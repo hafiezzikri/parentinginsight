@@ -1,0 +1,61 @@
+<!-- pages/ebook.html -->
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>E-Book</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/hub.css" />
+  </head>
+  <body>
+    <div class="hub-shell">
+      <header id="globalHeader" class="hub-header"></header>
+      <nav id="globalTabNav" class="hub-tab-nav"></nav>
+      <main class="hub-main">
+        <div class="tool-banner">
+          <i class="fa-solid fa-book-open"></i> Rekomendasi E-Book
+        </div>
+        <input
+          id="q"
+          placeholder="Cari judul atau kategori..."
+          style="
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+          "
+        />
+        <div id="ebookGrid" class="cards-grid"></div>
+      </main>
+      <footer id="globalFooter" class="hub-footer"></footer>
+    </div>
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/hub.js"></script>
+    <script>
+      initHub({ activeKey: "ebook" });
+      function render() {
+        const term = q.value.toLowerCase();
+        const books = PIStorage.getEbooks().filter(
+          (b) =>
+            !term ||
+            b.title.toLowerCase().includes(term) ||
+            b.category.toLowerCase().includes(term),
+        );
+        ebookGrid.innerHTML = books
+          .map(
+            (b) =>
+              `<article class="item-card"><div class="ebook-cover"><i class="fa-solid fa-book"></i></div><span class="badge-terra">${esc(b.category)}</span><h3 style="margin:6px 0 4px;">${esc(b.title)}</h3><p style="margin:0 0 10px;font-weight:700;">${esc(b.price)}</p><a class="btn-primary" href="${esc(b.url)}" target="_blank">Buka</a></article>`,
+          )
+          .join("");
+      }
+      q.oninput = render;
+      render();
+    </script>
+  </body>
+</html>

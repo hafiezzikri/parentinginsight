@@ -1,81 +1,54 @@
 (function () {
-  const PREFIX = "parentinginsight_v1:";
-  const memoryStore = new Map();
+  const KEY = "PI_HUB_STATE_V2";
+  const seed = window.PI_SEED_DATA || {};
 
-  function getStorage() {
+  function clone(v) {
+    return JSON.parse(JSON.stringify(v));
+  }
+
+  function load() {
     try {
-      const testKey = `${PREFIX}__test__`;
-      window.localStorage.setItem(testKey, "1");
-      window.localStorage.removeItem(testKey);
-      return window.localStorage;
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return initDefault();
+      return Object.assign(initDefault(), JSON.parse(raw));
     } catch (_) {
-      return null;
+      return initDefault();
     }
   }
 
-  const storageBackend = getStorage();
-
-  function makeKey(key) {
-    return `${PREFIX}${String(key ?? "")}`;
+  function initDefault() {
+    return {
+      mpasi: clone(seed.mpasi || []),
+      checklist: clone(seed.checklist || { diaper: [], immunization: [] }),
+      ebooks: clone(seed.ebooks || []),
+    };
   }
 
-  window.hubStorage = {
-    get(key, fallback = null) {
-      const fullKey = makeKey(key);
-      try {
-        const raw = storageBackend
-          ? storageBackend.getItem(fullKey)
-          : (memoryStore.get(fullKey) ?? null);
-        if (raw === null || raw === undefined) return fallback;
-        return JSON.parse(raw);
-      } catch (_) {
-        return fallback;
-      }
-    },
+  function save(state) {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  }
 
-    set(key, value) {
-      const fullKey = makeKey(key);
-      try {
-        const serialized = JSON.stringify(value);
-        if (storageBackend) {
-          storageBackend.setItem(fullKey, serialized);
-        } else {
-          memoryStore.set(fullKey, serialized);
-        }
-        return true;
-      } catch (_) {
-        return false;
-      }
+  window.PIStorage = {
+    getMpasi: () => load().mpasi,
+    getChecklist: (tab) => {
+      const st = load();
+      return st.checklist[tab] || [];
     },
-
-    remove(key) {
-      const fullKey = makeKey(key);
-      try {
-        if (storageBackend) {
-          storageBackend.removeItem(fullKey);
-        }
-        memoryStore.delete(fullKey);
-        return true;
-      } catch (_) {
-        return false;
-      }
+    setChecklist: (tab, items) => {
+      const st = load();
+      st.checklist[tab] = items;
+      save(st);
     },
-
-    clearAll() {
-      try {
-        if (storageBackend) {
-          const keysToRemove = [];
-          for (let i = 0; i < storageBackend.length; i += 1) {
-            const k = storageBackend.key(i);
-            if (k && k.startsWith(PREFIX)) keysToRemove.push(k);
-          }
-          keysToRemove.forEach((k) => storageBackend.removeItem(k));
-        }
-        memoryStore.clear();
-        return true;
-      } catch (_) {
-        return false;
-      }
+    getEbooks: () => load().ebooks,
+    addEbook: (item) => {
+      const st = load();
+      st.ebooks.unshift(item);
+      save(st);
+    },
+    resetAll: () => {
+      const fresh = initDefault();
+      save(fresh);
+      return fresh;
     },
   };
 })();

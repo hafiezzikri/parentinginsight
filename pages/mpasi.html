@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MPASI — ParentingInsight</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/hub.css" />
+  </head>
+  <body>
+    <div class="hub-shell">
+      <header id="globalHeader" class="hub-header"></header>
+      <nav id="globalTabNav" class="hub-tab-nav"></nav>
+      <main class="hub-main">
+        <div class="tool-banner">
+          <i class="fa-solid fa-utensils"></i> Ide Menu MPASI Harian
+        </div>
+        <div id="ageChips" class="chip-group">
+          <button class="chip active" data-age="all">Semua Usia</button>
+          <button class="chip" data-age="6-8">6–8 Bulan</button>
+          <button class="chip" data-age="9-11">9–11 Bulan</button>
+          <button class="chip" data-age="12+">12+ Bulan</button>
+        </div>
+        <div id="goalChips" class="chip-group">
+          <button class="chip active" data-goal="all">Semua Fokus</button>
+          <button class="chip" data-goal="iron">Tinggi Zat Besi</button>
+          <button class="chip" data-goal="bb">BB Booster</button>
+          <button class="chip" data-goal="gtm">Anti GTM</button>
+        </div>
+        <button id="pickBtn" class="btn-primary">
+          <i class="fa-solid fa-shuffle"></i> Acak Menu
+        </button>
+        <div
+          id="pickedBox"
+          class="item-card hidden"
+          style="margin-top: 12px"
+        ></div>
+        <p id="countText" style="color: var(--muted); font-size: 0.86rem"></p>
+        <div id="mpasiGrid" class="cards-grid"></div>
+      </main>
+      <footer id="globalFooter" class="hub-footer"></footer>
+    </div>
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/hub.js"></script>
+    <script>
+      initHub({ pageTitle: "MPASI — ParentingInsight", activeKey: "mpasi" });
+      let age = "all",
+        goal = "all",
+        list = [];
+      const ageLabel = (a) =>
+        ({ "6-8": "6–8 Bulan", "9-11": "9–11 Bulan", "12+": "12+ Bulan" })[a] ||
+        a;
+      function render() {
+        const all = PIStorage.getMpasi();
+        list = all.filter(
+          (m) =>
+            (age === "all" || m.age === age) &&
+            (goal === "all" || m.goal === goal),
+        );
+        countText.textContent = `Menampilkan ${list.length} ide menu`;
+        mpasiGrid.innerHTML =
+          list
+            .map(
+              (m, i) => `
+        <article class="item-card">
+          <span class="badge-sage">${esc(ageLabel(m.age))}</span>
+          <span class="badge-terra">${esc(m.goalLabel)}</span>
+          <h3 style="margin:8px 0 4px;">${esc(m.title)}</h3>
+          <p style="margin:0 0 10px;color:var(--muted);font-size:.86rem;">${esc(m.desc)}</p>
+          <button class="btn-secondary" onclick="copyText('${esc(m.title)} — ${esc(m.desc)}', 'Menu disalin!')">Salin</button>
+        </article>`,
+            )
+            .join("") || `<p>Tidak ada menu cocok.</p>`;
+      }
+      ageChips.onclick = (e) => {
+        if (!e.target.dataset.age) return;
+        age = e.target.dataset.age;
+        [...ageChips.children].forEach((b) =>
+          b.classList.toggle("active", b === e.target),
+        );
+        render();
+      };
+      goalChips.onclick = (e) => {
+        if (!e.target.dataset.goal) return;
+        goal = e.target.dataset.goal;
+        [...goalChips.children].forEach((b) =>
+          b.classList.toggle("active", b === e.target),
+        );
+        render();
+      };
+      pickBtn.onclick = () => {
+        if (!list.length) return;
+        const m = list[Math.floor(Math.random() * list.length)];
+        pickedBox.innerHTML = `<strong>Pilihan Acak: ${esc(m.title)}</strong><p style="margin:4px 0 0;color:var(--muted);">${esc(m.desc)}</p>`;
+        pickedBox.classList.remove("hidden");
+      };
+      render();
+    </script>
+  </body>
+</html>
