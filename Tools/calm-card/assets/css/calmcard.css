@@ -1,9 +1,10 @@
 .tool-head-icon.calm-icon {
-  background: var(--terracotta-soft);
+  background-color: var(--terracotta-soft);
   color: var(--terracotta);
 }
 
 .filter-block {
+  margin-top: 1rem;
   margin-bottom: 10px;
 }
 
@@ -11,7 +12,7 @@
   display: block;
   font-size: 0.76rem;
   font-weight: 800;
-  color: var(--muted);
+  color: var(--ink-muted);
   margin-bottom: 6px;
 }
 
@@ -23,14 +24,14 @@
   gap: 10px;
   margin: 14px 0 16px;
   padding-top: 12px;
-  border-top: 1px dashed var(--line);
+  border-top: 1px dashed var(--border);
 }
 
 .btn-terracotta {
   border: none;
-  border-radius: var(--r-md);
+  border-radius: var(--radius-md);
   padding: 11px 16px;
-  background: var(--terracotta);
+  background-color: var(--terracotta);
   color: #ffffff;
   font-family: inherit;
   font-size: 0.86rem;
@@ -45,7 +46,7 @@
 }
 
 .btn-terracotta:hover {
-  background: var(--terracotta-dark);
+  background-color: var(--terracotta-dark);
 }
 
 .btn-terracotta:active {
@@ -55,51 +56,63 @@
 .calm-counter {
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .calm-stage-card {
   background: linear-gradient(
     155deg,
     var(--sage-soft) 0%,
-    #ffffff 55%,
+    var(--cream-card) 55%,
     var(--terracotta-soft) 140%
   );
-  border: 1px solid rgba(79, 111, 94, 0.24);
-  border-radius: var(--r-lg);
-  padding: 18px 16px;
-  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(79, 107, 83, 0.24);
+  border-radius: var(--radius-lg);
+  padding: 16px 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+@media (min-width: 640px) {
+  .calm-stage-card {
+    padding: 18px 16px;
+  }
 }
 
 .calm-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 12px;
+}
+
+.calm-mood-badge,
+.calm-card-code {
+  min-width: 0;
 }
 
 .calm-mood-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--sage);
+  background-color: var(--sage);
   color: #ffffff;
   font-size: 0.74rem;
   font-weight: 800;
   padding: 4px 11px;
-  border-radius: var(--r-pill);
+  border-radius: 999px;
 }
 
 .calm-card-code {
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .calm-affirmation {
-  font-family: "Nunito", sans-serif;
-  font-size: 1.18rem;
+  font-family: "Nunito", "Plus Jakarta Sans", sans-serif;
+  font-size: 1.14rem;
   font-weight: 800;
   color: var(--ink);
   line-height: 1.38;
@@ -113,16 +126,19 @@
 }
 
 .calm-section-box {
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  background-color: rgba(255, 253, 250, 0.9);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   padding: 13px 14px;
   margin-bottom: 10px;
 }
 
 .calm-section-box h2 {
+  margin: 0 0 5px;
+  font-family: "Nunito", "Plus Jakarta Sans", sans-serif;
   font-size: 0.9rem;
-  margin-bottom: 5px;
+  font-weight: 800;
+  color: var(--ink);
   display: flex;
   align-items: center;
   gap: 7px;
@@ -133,8 +149,8 @@
 }
 
 .calm-section-box.calm-script-box {
-  background: rgba(253, 240, 234, 0.72);
-  border-color: rgba(217, 122, 84, 0.28);
+  background-color: rgba(253, 240, 234, 0.78);
+  border-color: rgba(196, 109, 78, 0.28);
 }
 
 .calm-section-box.calm-script-box h2 i {
@@ -142,6 +158,7 @@
 }
 
 .calm-section-box p {
+  margin: 0;
   font-size: 0.85rem;
   color: var(--ink);
 }
@@ -161,7 +178,7 @@
 
 .btn-copy-soft,
 .btn-copy-secondary {
-  border-radius: var(--r-md);
+  border-radius: var(--radius-md);
   padding: 11px 14px;
   font-family: inherit;
   font-size: 0.83rem;
@@ -179,17 +196,17 @@
 
 .btn-copy-soft {
   border: 1px solid var(--sage);
-  background: var(--bg-card);
+  background-color: var(--cream-card);
   color: var(--sage-dark);
 }
 
 .btn-copy-soft:hover {
-  background: var(--sage-soft);
+  background-color: var(--sage-soft);
 }
 
 .btn-copy-secondary {
-  border: 1px solid var(--line);
-  background: var(--bg-card);
+  border: 1px solid var(--border);
+  background-color: var(--cream-card);
   color: var(--ink);
 }
 
@@ -201,12 +218,15 @@
 .calm-library-section {
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px dashed var(--line);
+  border-top: 1px dashed var(--border);
 }
 
 .calm-library-title {
+  margin: 0 0 10px;
+  font-family: "Nunito", "Plus Jakarta Sans", sans-serif;
   font-size: 0.94rem;
-  margin-bottom: 10px;
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .calm-mini-grid {
@@ -217,16 +237,17 @@
 
 @media (min-width: 640px) {
   .calm-mini-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .calm-mini-card {
   text-align: left;
   width: 100%;
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  min-width: 0;
+  background-color: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   padding: 12px 13px;
   cursor: pointer;
   font-family: inherit;
@@ -243,7 +264,7 @@
 
 .calm-mini-card.is-selected {
   border-color: var(--terracotta);
-  background: var(--terracotta-soft);
+  background-color: var(--terracotta-soft);
 }
 
 .calm-mini-tag {
@@ -251,9 +272,9 @@
   font-size: 0.7rem;
   font-weight: 800;
   color: var(--sage-dark);
-  background: var(--sage-soft);
+  background-color: var(--sage-soft);
   padding: 2px 8px;
-  border-radius: var(--r-pill);
+  border-radius: 999px;
   margin-bottom: 5px;
 }
 
