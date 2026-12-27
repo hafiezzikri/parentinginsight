@@ -1,7 +1,7 @@
 (function () {
-  const STORAGE_KEY = "pi_checklist_state_v1";
+  const STORAGE_KEY = "pi_checklist_state_v2";
 
-  const LISTS = {
+  const DEFAULT_LISTS = {
     diaper: [
       { id: "d1", label: "Popok cadangan (3–5 pcs) & perlak lipat" },
       { id: "d2", label: "Tisu basah non-alkohol & tisu kering" },
@@ -19,22 +19,40 @@
     ],
   };
 
-  let activeCat = "diaper";
-  let checkedIds = loadState();
+  function cloneDefaults() {
+    return {
+      diaper: DEFAULT_LISTS.diaper.map((x) => ({ ...x })),
+      vaccine: DEFAULT_LISTS.vaccine.map((x) => ({ ...x })),
+    };
+  }
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      if (!raw) return { lists: cloneDefaults(), checked: [] };
+      const parsed = JSON.parse(raw);
+      return {
+        lists: {
+          diaper: Array.isArray(parsed?.lists?.diaper)
+            ? parsed.lists.diaper
+            : cloneDefaults().diaper,
+          vaccine: Array.isArray(parsed?.lists?.vaccine)
+            ? parsed.lists.vaccine
+            : cloneDefaults().vaccine,
+        },
+        checked: Array.isArray(parsed?.checked) ? parsed.checked : [],
+      };
     } catch (_) {
-      return [];
+      return { lists: cloneDefaults(), checked: [] };
     }
   }
 
+  let activeCat = "diaper";
+  let state = loadState();
+
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedIds));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (_) {}
   }
 
@@ -46,9 +64,9 @@
     if (!listEl) return;
 
     const esc = window.PIHub ? window.PIHub.esc : (v) => String(v || "");
-    const items = LISTS[activeCat] || [];
+    const items = state.lists[activeCat] || [];
     const doneCount = items.filter((item) =>
-      checkedIds.includes(item.id),
+      state.checked.includes(item.id),
     ).length;
     const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
 
@@ -57,14 +75,34 @@
     if (percentEl) percentEl.textContent = `${pct}%`;
     if (fillEl) fillEl.style.width = `${pct}%`;
 
+    if (!items.length) {
+      listEl.innerHTML = `
+        <p style="margin:0;padding:16px;text-align:center;color:var(--ink-muted);border:1px dashed var(--line);border-radius:12px;">
+          Belum ada item di kategori ini. Tambahkan item baru di atas.
+        </p>
+      `;
+      return;
+    }
+
     listEl.innerHTML = items
       .map((item) => {
-        const isDone = checkedIds.includes(item.id);
+        const isDone = state.checked.includes(item.id);
         return `
-          <label class="check-item ${isDone ? "is-done" : ""}">
-            <input type="checkbox" data-id="${esc(item.id)}" ${isDone ? "checked" : ""} />
-            <span>${esc(item.label)}</span>
-          </label>
+          <div class="check-item ${isDone ? "is-done" : ""}">
+            <label class="check-label">
+              <input type="checkbox" data-id="${esc(item.id)}" ${isDone ? "checked" : ""} />
+              <span>${esc(item.label)}</span>
+            </label>
+            <button
+              type="button"
+              class="btn-remove-item"
+              data-remove-id="${esc(item.id)}"
+              aria-label="Hapus ${esc(item.label)}"
+              title="Hapus item"
+            >
+              <i class="fa-regular fa-trash-can"></i>
+            </button>
+          </div>
         `;
       })
       .join("");
@@ -84,6 +122,29 @@
       });
     }
 
+    const addForm = document.getElementById("addChecklistForm");
+    const addInput = document.getElementById("newChecklistInput");
+    if (addForm && addInput) {
+      addForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = addInput.value.trim();
+        if (!text) return;
+
+        const newItem = {
+          id: `${activeCat}_custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          label: text,
+        };
+        state.lists[activeCat].push(newItem);
+        addInput.value = "";
+        saveState();
+        render();
+
+        if (window.PIHub && window.PIHub.showToast) {
+          window.PIHub.showToast("Item ditambahkan");
+        }
+      });
+    }
+
     const listEl = document.getElementById("checklistItems");
     if (listEl) {
       listEl.addEventListener("change", (e) => {
@@ -93,24 +154,58 @@
         if (!id) return;
 
         if (cb.checked) {
-          if (!checkedIds.includes(id)) checkedIds.push(id);
+          if (!state.checked.includes(id)) state.checked.push(id);
         } else {
-          checkedIds = checkedIds.filter((x) => x !== id);
+          state.checked = state.checked.filter((x) => x !== id);
         }
         saveState();
         render();
+      });
+
+      listEl.addEventListener("click", (e) => {
+        const delBtn = e.target.closest("[data-remove-id]");
+        if (!delBtn) return;
+        const id = delBtn.dataset.removeId;
+        if (!id) return;
+
+        state.lists[activeCat] = state.lists[activeCat].filter(
+          (item) => item.id !== id,
+        );
+        state.checked = state.checked.filter((x) => x !== id);
+        saveState();
+        render();
+
+        if (window.PIHub && window.PIHub.showToast) {
+          window.PIHub.showToast("Item dihapus");
+        }
       });
     }
 
     const resetBtn = document.getElementById("resetChecklistBtn");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        const idsInCat = (LISTS[activeCat] || []).map((x) => x.id);
-        checkedIds = checkedIds.filter((id) => !idsInCat.includes(id));
+        const idsInCat = (state.lists[activeCat] || []).map((x) => x.id);
+        state.checked = state.checked.filter((id) => !idsInCat.includes(id));
         saveState();
         render();
         if (window.PIHub && window.PIHub.showToast) {
-          window.PIHub.showToast("Checklist kategori ini direset");
+          window.PIHub.showToast("Centang kategori ini direset");
+        }
+      });
+    }
+
+    const restoreBtn = document.getElementById("restoreDefaultBtn");
+    if (restoreBtn) {
+      restoreBtn.addEventListener("click", () => {
+        const oldIds = (state.lists[activeCat] || []).map((x) => x.id);
+        state.lists[activeCat] = DEFAULT_LISTS[activeCat].map((x) => ({
+          ...x,
+        }));
+        state.checked = state.checked.filter((id) => !oldIds.includes(id));
+        saveState();
+        render();
+        if (window.PIHub && window.PIHub.showToast) {
+          window.PIHub.showToast("Daftar bawaan dipulihkan");
         }
       });
     }
@@ -118,9 +213,9 @@
     const copyBtn = document.getElementById("copyChecklistBtn");
     if (copyBtn) {
       copyBtn.addEventListener("click", () => {
-        const items = LISTS[activeCat] || [];
+        const items = state.lists[activeCat] || [];
         const lines = items.map((item) => {
-          const mark = checkedIds.includes(item.id) ? "[x]" : "[ ]";
+          const mark = state.checked.includes(item.id) ? "[x]" : "[ ]";
           return `${mark} ${item.label}`;
         });
         if (window.PIHub && window.PIHub.copyText) {

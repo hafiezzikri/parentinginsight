@@ -63,7 +63,8 @@
         margin-bottom: 18px;
       }
 
-      .tab-pills {
+      .tab-pills,
+      .utility-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
@@ -88,7 +89,7 @@
       }
 
       .progress-wrap {
-        margin-bottom: 20px;
+        margin-bottom: 18px;
       }
 
       .progress-meta {
@@ -115,6 +116,29 @@
         transition: width 0.2s ease;
       }
 
+      .add-form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .add-input {
+        flex: 1;
+        min-width: 0;
+        padding: 11px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.92rem;
+      }
+
+      .add-input:focus {
+        outline: none;
+        border-color: var(--blue);
+      }
+
       .check-list {
         display: grid;
         gap: 10px;
@@ -124,31 +148,58 @@
       .check-item {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 13px 15px;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
         border-radius: var(--radius-md);
         border: 1px solid var(--line);
         background: var(--white);
-        cursor: pointer;
-        transition:
-          border-color 0.15s ease,
-          background-color 0.15s ease;
+        transition: border-color 0.15s ease;
       }
 
       .check-item:hover {
         border-color: var(--blue);
       }
 
-      .check-item input[type="checkbox"] {
+      .check-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        min-width: 0;
+        cursor: pointer;
+      }
+
+      .check-label input[type="checkbox"] {
         width: 18px;
         height: 18px;
+        flex-shrink: 0;
         accent-color: var(--blue);
         cursor: pointer;
       }
 
-      .check-item.is-done span {
+      .check-item.is-done .check-label span {
         text-decoration: line-through;
         color: var(--ink-muted);
+      }
+
+      .btn-remove-item {
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--ink-muted);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+
+      .btn-remove-item:hover {
+        border-color: var(--pink);
+        color: var(--pink-dark);
+        background: var(--pink-soft);
       }
 
       .check-actions {
@@ -156,6 +207,12 @@
         flex-wrap: wrap;
         gap: 10px;
         justify-content: space-between;
+      }
+
+      @media (max-width: 560px) {
+        .add-form {
+          flex-direction: column;
+        }
       }
     </style>
   </head>
@@ -171,8 +228,8 @@
           <span class="section-kicker">PERSIAPAN HARIAN</span>
           <h1>Checklist Bayi &amp; Imunisasi</h1>
           <p>
-            Centang perlengkapan yang sudah siap. Progres tersimpan otomatis di
-            browser perangkat ini.
+            Centang perlengkapan yang sudah siap, hapus yang tidak perlu, atau
+            tambah item sendiri. Progres tersimpan otomatis di browser.
           </p>
         </div>
 
@@ -195,15 +252,27 @@
                 Imunisasi
               </button>
             </div>
-            <button
-              type="button"
-              class="btn btn-secondary"
-              id="resetChecklistBtn"
-              style="padding: 8px 14px; font-size: 0.84rem"
-            >
-              <i class="fa-solid fa-rotate-left"></i>
-              <span>Reset</span>
-            </button>
+
+            <div class="utility-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="restoreDefaultBtn"
+                style="padding: 8px 12px; font-size: 0.82rem"
+              >
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Bawaan</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="resetChecklistBtn"
+                style="padding: 8px 12px; font-size: 0.82rem"
+              >
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Reset</span>
+              </button>
+            </div>
           </div>
 
           <div class="progress-wrap">
@@ -215,6 +284,25 @@
               <div class="progress-fill" id="checklistFill"></div>
             </div>
           </div>
+
+          <form class="add-form" id="addChecklistForm">
+            <input
+              type="text"
+              id="newChecklistInput"
+              class="add-input"
+              placeholder="Tambah item baru (mis. Minyak telon, Masker)..."
+              maxlength="120"
+              required
+            />
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="padding: 11px 16px"
+            >
+              <i class="fa-solid fa-plus"></i>
+              <span>Tambah</span>
+            </button>
+          </form>
 
           <div class="check-list" id="checklistItems"></div>
 
