@@ -3,7 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ParentingInsight</title>
+    <title>ParentingInsight — Tools Gratis, E-Book &amp; Worksheet Anak</title>
+    <meta
+      name="description"
+      content="Kumpulan tools parenting gratis untuk Bunda & Ayah, dilengkapi E-Book panduan dan Worksheet cetak untuk tumbuh kembang si Kecil."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -11,62 +21,405 @@
     <link rel="stylesheet" href="assets/css/hub.css" />
   </head>
   <body>
-    <div class="hub-shell">
-      <header id="globalHeader" class="hub-header"></header>
-      <nav id="globalTabNav" class="hub-tab-nav"></nav>
-      <main class="hub-main home-intro-card">
-        <span class="intro-tag">Tools Gratis untuk Bunda &amp; Ayah</span>
-        <h2>Mulai dari Kebutuhan Si Kecil Hari Ini</h2>
-        <p>
-          Semua tools inti sudah terisi data awal dan tersimpan otomatis di
-          browser.
-        </p>
-        <div class="home-quick-grid">
-          <a href="pages/milestone.html" class="quick-tool-tile">
-            <span class="tile-icon sage"
-              ><i class="fa-solid fa-calendar-check"></i
-            ></span>
-            <div>
-              <strong>Usia &amp; Milestone</strong
-              ><small>Hitung usia &amp; stimulasi</small>
-            </div>
-          </a>
-          <a href="pages/mpasi.html" class="quick-tool-tile">
-            <span class="tile-icon terracotta"
-              ><i class="fa-solid fa-utensils"></i
-            ></span>
-            <div>
-              <strong>Ide Menu MPASI</strong
-              ><small>Filter usia, nutrisi &amp; acak</small>
-            </div>
-          </a>
-          <a href="pages/checklist.html" class="quick-tool-tile">
-            <span class="tile-icon sage"
-              ><i class="fa-solid fa-clipboard-check"></i
-            ></span>
-            <div>
-              <strong>Checklist Praktis</strong
-              ><small>Tas diaper &amp; imunisasi</small>
-            </div>
-          </a>
-          <a href="pages/calm.html" class="quick-tool-tile">
-            <span class="tile-icon terracotta"
-              ><i class="fa-solid fa-heart"></i
-            ></span>
-            <div>
-              <strong>Calm Card</strong
-              ><small>Kartu jeda emosi &amp; salin</small>
-            </div>
-          </a>
+    <!-- Topbar / Navbar -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a
+          href="index.html"
+          class="brand-logo"
+          aria-label="ParentingInsight Beranda"
+        >
+          <span class="brand-mark"
+            ><i class="fa-solid fa-heart-pulse"></i
+          ></span>
+          <span class="brand-text">Parenting<span>Insight</span></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navigasi Utama">
+          <a href="index.html" class="nav-link active">Beranda</a>
+          <a href="#tools" class="nav-link">Tools Gratis</a>
+          <a href="#produk" class="nav-link">E-Book &amp; Worksheet</a>
+          <a href="#tentang" class="nav-link">Tentang</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="pages/ebook.html" class="btn-nav-cta">Lihat Katalog</a>
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Buka menu"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
         </div>
-      </main>
-      <footer id="globalFooter" class="hub-footer"></footer>
-    </div>
-    <script src="assets/js/data.js"></script>
-    <script src="assets/js/storage.js"></script>
-    <script src="assets/js/hub.js"></script>
-    <script>
-      initHub({ activeKey: "home", showIgBanner: true });
-    </script>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div class="mobile-nav hidden" id="mobileNav">
+        <a href="index.html">Beranda</a>
+        <a href="#tools">Tools Gratis</a>
+        <a href="#produk">E-Book &amp; Worksheet</a>
+        <a href="#tentang">Tentang</a>
+        <a href="pages/ebook.html" class="mobile-cta">Lihat Katalog E-Book</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <span class="hero-pill"
+            >Simpel, Praktis &amp; Gratis untuk Bunda &amp; Ayah</span
+          >
+          <h1>
+            Tools Parenting Praktis<br />
+            <span class="text-accent">Dalam Satu Tempat</span>
+          </h1>
+          <p class="hero-subtitle">
+            Hitung usia &amp; milestone, cari ide menu MPASI, atur checklist si
+            Kecil, hingga kartu jeda emosi tanpa ribet. Tersedia juga E-Book
+            &amp; Worksheet cetak untuk mendampingi tumbuh kembang anak.
+          </p>
+          <div class="hero-cta">
+            <a href="#tools" class="btn btn-primary">
+              <i class="fa-solid fa-table-cells-large"></i>
+              <span>Jelajahi Tools Gratis</span>
+            </a>
+            <a href="#produk" class="btn btn-secondary">
+              <span>Lihat E-Book &amp; Worksheet</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Tools Gratis (4 kolom ala KemasFile) -->
+      <section class="section" id="tools">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">KOLEKSI TOOLS GRATIS</span>
+            <h2>Semua yang Bunda &amp; Ayah Butuhkan Setiap Hari</h2>
+            <p>
+              Pilih tool yang diinginkan dan langsung gunakan di browser dalam
+              hitungan detik—tanpa login, tanpa instal aplikasi.
+            </p>
+          </div>
+
+          <div class="grid-4">
+            <a href="pages/milestone.html" class="feature-card">
+              <div class="card-top">
+                <span class="card-icon sage"
+                  ><i class="fa-solid fa-baby"></i
+                ></span>
+                <span class="card-arrow"
+                  ><i class="fa-solid fa-arrow-right"></i
+                ></span>
+              </div>
+              <h3>Usia &amp; Milestone</h3>
+              <p>
+                Hitung usia akurat si Kecil dan lihat ringkasan stimulasi sesuai
+                tahap tumbuh kembangnya.
+              </p>
+              <span class="card-link"
+                >Buka Kalkulator <i class="fa-solid fa-arrow-right"></i
+              ></span>
+            </a>
+
+            <a href="pages/mpasi.html" class="feature-card">
+              <div class="card-top">
+                <span class="card-icon terra"
+                  ><i class="fa-solid fa-utensils"></i
+                ></span>
+                <span class="card-arrow"
+                  ><i class="fa-solid fa-arrow-right"></i
+                ></span>
+              </div>
+              <h3>Ide Menu MPASI</h3>
+              <p>
+                Filter menu berdasarkan usia &amp; fokus gizi (Zat Besi, BB
+                Booster, Anti GTM) atau acak ide cepat.
+              </p>
+              <span class="card-link"
+                >Cari Ide Menu <i class="fa-solid fa-arrow-right"></i
+              ></span>
+            </a>
+
+            <a href="pages/checklist.html" class="feature-card">
+              <div class="card-top">
+                <span class="card-icon sage"
+                  ><i class="fa-solid fa-list-check"></i
+                ></span>
+                <span class="card-arrow"
+                  ><i class="fa-solid fa-arrow-right"></i
+                ></span>
+              </div>
+              <h3>Checklist Praktis</h3>
+              <p>
+                Daftar siap pakai untuk tas diaper bepergian dan jadwal
+                imunisasi dasar yang tersimpan otomatis.
+              </p>
+              <span class="card-link"
+                >Buka Checklist <i class="fa-solid fa-arrow-right"></i
+              ></span>
+            </a>
+
+            <a href="pages/calm.html" class="feature-card">
+              <div class="card-top">
+                <span class="card-icon terra"
+                  ><i class="fa-solid fa-heart"></i
+                ></span>
+                <span class="card-arrow"
+                  ><i class="fa-solid fa-arrow-right"></i
+                ></span>
+              </div>
+              <h3>Calm Card</h3>
+              <p>
+                Kartu jeda emosi saat menghadapi tantrum, GTM, atau drama
+                tidur—siap disalin untuk pengingat.
+              </p>
+              <span class="card-link"
+                >Tarik Kartu <i class="fa-solid fa-arrow-right"></i
+              ></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Produk Digital (E-Book & Worksheet Anak) -->
+      <section class="section section-alt" id="produk">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">PRODUK DIGITAL</span>
+            <h2>E-Book Panduan &amp; Worksheet Anak</h2>
+            <p>
+              Materi praktis siap unduh dan cetak untuk membantu Bunda &amp;
+              Ayah mendampingi anak belajar, makan, dan mengelola emosi tanpa
+              drama.
+            </p>
+          </div>
+
+          <div class="grid-4" id="featuredProducts">
+            <article class="product-card">
+              <div class="product-thumb sage-bg">
+                <span class="product-badge">E-Book</span>
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <div class="product-body">
+                <span class="product-meta">Usia 0–5 Tahun</span>
+                <h3>Parenting Positif &amp; Komunikasi Hangat</h3>
+                <p>
+                  Panduan praktis bicara empatik dengan anak tanpa teriak dan
+                  ancaman.
+                </p>
+                <div class="product-foot">
+                  <strong class="product-price">IDR 12.000</strong>
+                  <a href="pages/ebook.html" class="product-link"
+                    >Detail <i class="fa-solid fa-arrow-right"></i
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-thumb terra-bg">
+                <span class="product-badge">E-Book</span>
+                <i class="fa-solid fa-bowl-food"></i>
+              </div>
+              <div class="product-body">
+                <span class="product-meta">Usia 6–24 Bulan</span>
+                <h3>Panduan MPASI Anti GTM Praktis</h3>
+                <p>
+                  Strategi tekstur, jadwal makan, dan variasi menu tinggi zat
+                  besi di rumah.
+                </p>
+                <div class="product-foot">
+                  <strong class="product-price">IDR 29.000</strong>
+                  <a href="pages/ebook.html" class="product-link"
+                    >Detail <i class="fa-solid fa-arrow-right"></i
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-thumb sage-bg">
+                <span class="product-badge badge-ws">Worksheet PDF</span>
+                <i class="fa-solid fa-pencil"></i>
+              </div>
+              <div class="product-body">
+                <span class="product-meta">Usia 2–4 Tahun</span>
+                <h3>Worksheet Motorik Halus &amp; Tracing</h3>
+                <p>
+                  Lembar aktivitas cetak untuk melatih koordinasi tangan, garis,
+                  dan bentuk dasar.
+                </p>
+                <div class="product-foot">
+                  <strong class="product-price">IDR 15.000</strong>
+                  <a href="pages/ebook.html" class="product-link"
+                    >Detail <i class="fa-solid fa-arrow-right"></i
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-thumb terra-bg">
+                <span class="product-badge badge-ws">Worksheet PDF</span>
+                <i class="fa-solid fa-face-smile"></i>
+              </div>
+              <div class="product-body">
+                <span class="product-meta">Usia 3–6 Tahun</span>
+                <h3>Kartu &amp; Worksheet Kenali Emosi</h3>
+                <p>
+                  Bantu anak mengenali perasaan marah, sedih, dan senang lewat
+                  permainan visual.
+                </p>
+                <div class="product-foot">
+                  <strong class="product-price">IDR 19.000</strong>
+                  <a href="pages/ebook.html" class="product-link"
+                    >Detail <i class="fa-solid fa-arrow-right"></i
+                  ></a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-cta">
+            <a href="pages/ebook.html" class="btn btn-secondary">
+              <span>Lihat Semua E-Book &amp; Worksheet</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Kenapa ParentingInsight -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">KENAPA PARENTINGINSIGHT</span>
+            <h2>Tools Simpel. Pengasuhan Tanpa Ribet.</h2>
+            <p>
+              Dirancang agar urusan harian Bunda &amp; Ayah terasa lebih ringan,
+              terarah, dan menenangkan.
+            </p>
+          </div>
+
+          <div class="grid-4">
+            <div class="why-card">
+              <span class="why-icon"><i class="fa-solid fa-bolt"></i></span>
+              <h3>Cepat</h3>
+              <p>
+                Langsung dipakai tanpa langkah berbelit atau harus membuat akun
+                terlebih dahulu.
+              </p>
+            </div>
+
+            <div class="why-card">
+              <span class="why-icon"><i class="fa-solid fa-bullseye"></i></span>
+              <h3>Mudah Digunakan</h3>
+              <p>
+                Tampilan bersih dan ramah layar HP agar nyaman diakses sambil
+                menemani si Kecil.
+              </p>
+            </div>
+
+            <div class="why-card">
+              <span class="why-icon"><i class="fa-solid fa-gift"></i></span>
+              <h3>Gratis untuk Inti</h3>
+              <p>
+                Semua tools harian utama bebas digunakan kapan saja tanpa biaya
+                langganan.
+              </p>
+            </div>
+
+            <div class="why-card">
+              <span class="why-icon"><i class="fa-solid fa-lock"></i></span>
+              <h3>Privat di Browser</h3>
+              <p>
+                Data checklist dan catatanmu tersimpan langsung di perangkatmu
+                sendiri.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Tentang -->
+      <section class="section section-alt" id="tentang">
+        <div class="container about-grid">
+          <div class="about-copy">
+            <span class="section-kicker">TENTANG KAMI</span>
+            <h2>Mendampingi Tumbuh Kembang Si Kecil Jadi Lebih Tenang</h2>
+            <p>
+              ParentingInsight hadir sebagai sahabat Bunda &amp;
+              Ayah—mengumpulkan alat bantu harian yang praktis, ide menu MPASI,
+              serta referensi E-Book dan Worksheet cetak dalam satu tempat.
+            </p>
+            <p>
+              Semua informasi bersifat edukatif untuk membantu rutinitas di
+              rumah dan bukan pengganti konsultasi medis dokter anak.
+            </p>
+            <a href="#tools" class="btn btn-primary">
+              <span>Jelajahi Tools Kami</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="about-visual">
+            <div class="visual-card">
+              <div class="visual-badge">
+                <i class="fa-brands fa-instagram"></i> @pareinsight
+              </div>
+              <div class="visual-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <strong>Sahabat Bunda &amp; Ayah</strong>
+              <span>Teman bertumbuh si Kecil tanpa drama</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <span class="brand-mark"
+              ><i class="fa-solid fa-heart-pulse"></i
+            ></span>
+            <span class="brand-text">Parenting<span>Insight</span></span>
+          </a>
+          <p>
+            Tools parenting gratis, E-Book &amp; Worksheet anak dalam satu
+            tempat.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html">Beranda</a>
+          <a href="#tools">Tools Gratis</a>
+          <a href="pages/ebook.html">E-Book &amp; Worksheet</a>
+          <a
+            href="https://www.instagram.com/pareinsight"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Instagram</a
+          >
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <small
+          >&copy; 2026 ParentingInsight. Informasi bersifat edukatif &amp; bukan
+          pengganti konsultasi medis.</small
+        >
+      </div>
+    </footer>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/storage.js" defer></script>
+    <script src="assets/js/hub.js" defer></script>
   </body>
 </html>

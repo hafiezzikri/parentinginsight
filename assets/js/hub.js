@@ -1,141 +1,200 @@
 (function () {
-  const inPages = /\/pages\//i.test(
-    window.location.pathname.replace(/\\/g, "/"),
-  );
-  const prefix = inPages ? "../" : "./";
-
   const TABS = [
-    {
-      key: "milestone",
-      label: "Usia",
-      icon: "fa-baby",
-      path: "pages/milestone.html",
-    },
-    {
-      key: "mpasi",
-      label: "MPASI",
-      icon: "fa-utensils",
-      path: "pages/mpasi.html",
-    },
-    {
-      key: "checklist",
-      label: "Checklist",
-      icon: "fa-list-check",
-      path: "pages/checklist.html",
-    },
-    { key: "calm", label: "Calm", icon: "fa-heart", path: "pages/calm.html" },
-    {
-      key: "ebook",
-      label: "E-Book",
-      icon: "fa-book-open",
-      path: "pages/ebook.html",
-      dot: true,
-    },
+    { id: "milestone", label: "Usia", path: "pages/milestone.html" },
+    { id: "mpasi", label: "MPASI", path: "pages/mpasi.html" },
+    { id: "checklist", label: "Checklist", path: "pages/checklist.html" },
+    { id: "calm", label: "Calm", path: "pages/calm.html" },
+    { id: "ebook", label: "E-Book & WS", path: "pages/ebook.html" },
   ];
 
-  function esc(v) {
-    return String(v ?? "").replace(
-      /[&<>"']/g,
-      (m) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[m],
-    );
+  function getPrefix() {
+    const pathname = window.location.pathname.replace(/\\/g, "/");
+    return pathname.includes("/pages/") ? "../" : "./";
   }
-  window.esc = esc;
 
-  window.initHub = function (cfg = {}) {
-    if (cfg.pageTitle) document.title = cfg.pageTitle;
+  function esc(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
-    const header = document.getElementById("globalHeader");
-    if (header) {
-      const tag = cfg.activeKey === "home" ? "h1" : "h2";
-      header.innerHTML = `
-        <div class="profile-top">
-          <div class="profile-identity">
-            <a href="${prefix}index.html" class="profile-avatar"><i class="fa-solid fa-heart-pulse"></i></a>
-            <div>
-              <div class="brand-row">
-                <a href="${prefix}index.html"><${tag}>ParentingInsight</${tag}></a>
-                <i class="fa-solid fa-circle-check verified-dot"></i>
-              </div>
-              <p class="profile-sub">Sahabat Bunda &amp; Ayah</p>
-              <p class="profile-tag">Teman bertumbuh si Kecil tanpa drama</p>
-            </div>
-          </div>
-          <button type="button" class="share-icon-btn" onclick="sharePage()" aria-label="Bagikan">
+  function showToast(message) {
+    if (!message) return;
+    let toast = document.getElementById("piGlobalToast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "piGlobalToast";
+      toast.className = "pi-toast";
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      toast.classList.remove("is-visible");
+    }, 2400);
+  }
+
+  async function copyText(text, successMsg = "Tersalin ke clipboard") {
+    const value = String(text ?? "");
+    if (!value) return false;
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = value;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast(successMsg);
+      return true;
+    } catch (_) {
+      showToast("Gagal menyalin teks");
+      return false;
+    }
+  }
+
+  async function sharePage(title, text) {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: title || document.title,
+          text: text || "ParentingInsight — Tools & Katalog Edukasi Anak",
+          url,
+        });
+        return true;
+      } catch (err) {
+        if (err && err.name === "AbortError") return false;
+      }
+    }
+    return copyText(url, "Link halaman disalin");
+  }
+
+  function renderHeader(prefix, options) {
+    const el = document.getElementById("globalHeader");
+    if (!el) return;
+
+    const brand =
+      (window.PIStorage &&
+        window.PIStorage.getBrand &&
+        window.PIStorage.getBrand()) ||
+      {};
+    const name = brand.name || "ParentingInsight";
+    const handle = brand.handle || "@pareinsight";
+    const igUrl = brand.instagramUrl || "https://www.instagram.com/pareinsight";
+    const showIgBanner = options.showIgBanner !== false;
+
+    el.innerHTML = `
+      <div class="hub-topbar">
+        <a href="${prefix}index.html" class="hub-brand">
+          <span class="hub-brand-mark"><i class="fa-solid fa-heart-pulse"></i></span>
+          <span>${esc(name)}</span>
+        </a>
+        <div class="hub-topbar-actions">
+          <a href="${prefix}index.html" class="hub-btn-ghost">Beranda</a>
+          <button type="button" class="hub-btn-ghost" id="hubShareBtn">
             <i class="fa-solid fa-share-nodes"></i>
+            <span>Bagikan</span>
           </button>
         </div>
-        ${
-          cfg.showIgBanner
-            ? `
-          <div class="ig-strip">
-            <div class="ig-strip-left">
-              <div class="ig-mini-badge"><i class="fa-brands fa-instagram"></i></div>
-              <div><strong>Dari Instagram @pareinsight?</strong><span>Simpan link ini di browser ya, Bun!</span></div>
-            </div>
-            <a href="https://www.instagram.com/pareinsight" target="_blank" rel="noopener noreferrer" class="ig-follow-btn">Follow IG</a>
-          </div>`
-            : ""
-        }
+      </div>
+      ${
+        showIgBanner
+          ? `<a href="${esc(igUrl)}" target="_blank" rel="noopener noreferrer" class="hub-ig-strip">
+               <span>Tips harian &amp; update katalog di <strong>${esc(handle)}</strong></span>
+               <i class="fa-solid fa-arrow-up-right-from-square"></i>
+             </a>`
+          : ""
+      }
+    `;
+
+    const shareBtn = document.getElementById("hubShareBtn");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", () => {
+        sharePage(document.title, options.shareText || "");
+      });
+    }
+  }
+
+  function renderTabs(prefix, activeTab) {
+    const el = document.getElementById("globalTabNav");
+    if (!el) return;
+
+    el.innerHTML = TABS.map((tab) => {
+      const isActive = tab.id === activeTab ? "is-active" : "";
+      const dot = tab.id === "ebook" ? '<span class="tab-dot"></span>' : "";
+      return `
+        <a href="${prefix}${tab.path}" class="hub-tab ${isActive}">
+          <span>${esc(tab.label)}</span>${dot}
+        </a>
       `;
-    }
+    }).join("");
+  }
 
-    const nav = document.getElementById("globalTabNav");
-    if (nav) {
-      nav.innerHTML = `<div class="tab-strip">${TABS.map(
-        (t) => `
-        <a href="${prefix}${t.path}" class="hub-tab ${t.key === cfg.activeKey ? "active" : ""}">
-          ${t.dot ? '<span class="tab-dot"></span>' : ""}
-          <i class="fa-solid ${t.icon}"></i>
-          <span>${esc(t.label)}</span>
-        </a>`,
-      ).join("")}</div>`;
-    }
+  function renderFooter() {
+    const el = document.getElementById("globalFooter");
+    if (!el) return;
 
-    const footer = document.getElementById("globalFooter");
-    if (footer) {
-      footer.innerHTML = `
-        <div>
-          <strong>Dibuat dengan <span style="color:var(--terracotta)">&#10084;</span> untuk Bunda &amp; Ayah Hebat</strong>
-          <p class="footer-disclaimer">Informasi bersifat edukatif &amp; bukan pengganti konsultasi medis dokter anak.</p>
-        </div>
-        <a href="${prefix}pages/creator.html" class="footer-creator-link"><i class="fa-solid fa-sliders"></i> Mode Kreator</a>
-      `;
-    }
-  };
+    el.innerHTML = `
+      <div class="hub-footer-inner">
+        <strong>Dibuat dengan <span class="hub-heart">&#10084;</span> untuk Bunda &amp; Ayah Hebat</strong>
+        <p>Informasi bersifat edukatif &amp; bukan pengganti konsultasi medis dokter anak.</p>
+      </div>
+    `;
+  }
 
-  window.sharePage = function () {
-    if (navigator.share)
-      navigator
-        .share({ title: document.title, url: location.href })
-        .catch(() => {});
-    else window.copyText(location.href, "Link halaman disalin!");
-  };
+  function initHub(options = {}) {
+    const prefix = getPrefix();
+    renderHeader(prefix, options);
+    renderTabs(prefix, options.activeTab || "");
+    renderFooter();
+  }
 
-  let timer;
-  window.showToast = function (msg) {
-    let el = document.getElementById("toast");
-    if (!el) {
-      el = document.createElement("div");
-      el.id = "toast";
-      el.className = "toast hidden";
-      document.body.appendChild(el);
-    }
-    el.textContent = msg;
-    el.classList.remove("hidden");
-    clearTimeout(timer);
-    timer = setTimeout(() => el.classList.add("hidden"), 2200);
-  };
+  function initMobileMenu() {
+    const menuBtn = document.getElementById("mobileMenuBtn");
+    const mobileNav = document.getElementById("mobileNav");
+    if (!menuBtn || !mobileNav) return;
 
-  window.copyText = function (text, okMsg = "Tersalin!") {
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(text).then(() => window.showToast(okMsg));
-    }
+    menuBtn.addEventListener("click", () => {
+      mobileNav.classList.toggle("hidden");
+    });
+
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.add("hidden");
+      });
+    });
+  }
+
+  function onReady() {
+    initMobileMenu();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", onReady);
+  } else {
+    onReady();
+  }
+
+  window.PIHub = {
+    initHub,
+    initMobileMenu,
+    esc,
+    showToast,
+    copyText,
+    sharePage,
+    getPrefix,
   };
 })();

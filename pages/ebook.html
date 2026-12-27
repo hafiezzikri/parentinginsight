@@ -1,61 +1,243 @@
-<!-- pages/ebook.html -->
 <!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <title>E-Book</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Katalog E-Book &amp; Worksheet — ParentingInsight</title>
+    <meta
+      name="description"
+      content="Katalog E-Book panduan parenting dan Worksheet cetak anak. Checkout praktis langsung via Lynk.id."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="../assets/css/hub.css" />
+    <style>
+      .catalog-main {
+        padding: 44px 0 72px;
+      }
+
+      .catalog-head {
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto 28px;
+      }
+
+      .catalog-head h1 {
+        margin: 6px 0 10px;
+        font-family: "Nunito", "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(1.7rem, 3.6vw, 2.45rem);
+        line-height: 1.18;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .catalog-head p {
+        margin: 0;
+        color: var(--ink-muted);
+      }
+
+      .catalog-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 16px;
+        margin-bottom: 28px;
+        border-radius: var(--radius-lg);
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .filter-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-chip {
+        padding: 9px 15px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--ink-muted);
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .filter-chip:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+
+      .filter-chip.is-active {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: var(--white);
+      }
+
+      .catalog-search-wrap {
+        position: relative;
+        min-width: 240px;
+        flex: 1;
+        max-width: 340px;
+      }
+
+      .catalog-search-wrap i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--ink-muted);
+        font-size: 0.88rem;
+      }
+
+      .catalog-search {
+        width: 100%;
+        padding: 10px 14px 10px 38px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.9rem;
+      }
+
+      .catalog-search:focus {
+        outline: none;
+        border-color: var(--blue);
+      }
+
+      .catalog-meta-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+      }
+
+      .btn-checkout {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 13px;
+        border-radius: 10px;
+        background: var(--pink);
+        color: var(--white);
+        font-size: 0.84rem;
+        font-weight: 700;
+        border: 0;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .btn-checkout:hover {
+        background: var(--pink-dark);
+      }
+
+      .btn-checkout.is-disabled {
+        background: var(--line);
+        color: var(--ink-muted);
+        cursor: not-allowed;
+      }
+
+      .catalog-empty {
+        text-align: center;
+        padding: 48px 20px;
+        border-radius: var(--radius-lg);
+        border: 1px dashed var(--line);
+        color: var(--ink-muted);
+      }
+    </style>
   </head>
   <body>
-    <div class="hub-shell">
-      <header id="globalHeader" class="hub-header"></header>
-      <nav id="globalTabNav" class="hub-tab-nav"></nav>
-      <main class="hub-main">
-        <div class="tool-banner">
-          <i class="fa-solid fa-book-open"></i> Rekomendasi E-Book
+    <header class="hub-header">
+      <div id="globalHeader"></div>
+      <nav class="hub-nav" id="globalTabNav" aria-label="Navigasi Tools"></nav>
+    </header>
+
+    <main class="catalog-main">
+      <div class="container">
+        <div class="catalog-head">
+          <span class="section-kicker">KATALOG DIGITAL</span>
+          <h1>E-Book Panduan &amp; Worksheet Anak</h1>
+          <p>
+            Pilih materi sesuai kebutuhan si Kecil. Pembayaran dan pengiriman
+            file diproses otomatis melalui halaman checkout Lynk.id.
+          </p>
         </div>
-        <input
-          id="q"
-          placeholder="Cari judul atau kategori..."
-          style="
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            margin-bottom: 12px;
-          "
-        />
-        <div id="ebookGrid" class="cards-grid"></div>
-      </main>
-      <footer id="globalFooter" class="hub-footer"></footer>
-    </div>
-    <script src="../assets/js/data.js"></script>
-    <script src="../assets/js/storage.js"></script>
-    <script src="../assets/js/hub.js"></script>
-    <script>
-      initHub({ activeKey: "ebook" });
-      function render() {
-        const term = q.value.toLowerCase();
-        const books = PIStorage.getEbooks().filter(
-          (b) =>
-            !term ||
-            b.title.toLowerCase().includes(term) ||
-            b.category.toLowerCase().includes(term),
-        );
-        ebookGrid.innerHTML = books
-          .map(
-            (b) =>
-              `<article class="item-card"><div class="ebook-cover"><i class="fa-solid fa-book"></i></div><span class="badge-terra">${esc(b.category)}</span><h3 style="margin:6px 0 4px;">${esc(b.title)}</h3><p style="margin:0 0 10px;font-weight:700;">${esc(b.price)}</p><a class="btn-primary" href="${esc(b.url)}" target="_blank">Buka</a></article>`,
-          )
-          .join("");
-      }
-      q.oninput = render;
-      render();
-    </script>
+
+        <div class="catalog-toolbar">
+          <div
+            class="filter-chips"
+            role="group"
+            aria-label="Filter tipe produk"
+          >
+            <button
+              type="button"
+              class="filter-chip is-active"
+              data-filter="all"
+            >
+              Semua
+            </button>
+            <button type="button" class="filter-chip" data-filter="ebook">
+              E-Book
+            </button>
+            <button type="button" class="filter-chip" data-filter="worksheet">
+              Worksheet
+            </button>
+          </div>
+
+          <div class="catalog-search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="search"
+              id="productSearch"
+              class="catalog-search"
+              placeholder="Cari judul atau usia anak..."
+              aria-label="Cari produk"
+            />
+          </div>
+        </div>
+
+        <div class="catalog-meta-bar">
+          <span id="productCount">Memuat katalog...</span>
+          <a
+            href="#"
+            id="lynkStoreLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card-link"
+          >
+            <span>Buka Toko Lynk.id</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="grid-4" id="productGrid"></div>
+      </div>
+    </main>
+
+    <footer class="hub-footer" id="globalFooter"></footer>
+
+    <script src="../assets/js/data.js" defer></script>
+    <script src="../assets/js/storage.js" defer></script>
+    <script src="../assets/js/hub.js" defer></script>
+    <script src="../assets/js/ebook.js" defer></script>
   </body>
 </html>
