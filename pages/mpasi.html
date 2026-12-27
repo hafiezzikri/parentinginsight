@@ -3,102 +3,293 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MPASI — ParentingInsight</title>
+    <title>Ide Menu MPASI — ParentingInsight</title>
+    <meta
+      name="description"
+      content="Cari ide menu MPASI berdasarkan usia dan fokus gizi, atau acak inspirasi makan si Kecil."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="../assets/css/hub.css" />
+    <style>
+      .tool-main {
+        padding: 44px 0 72px;
+      }
+
+      .tool-head {
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto 28px;
+      }
+
+      .tool-head h1 {
+        margin: 6px 0 10px;
+        font-family: "Nunito", "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(1.7rem, 3.6vw, 2.45rem);
+        line-height: 1.18;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .tool-head p {
+        margin: 0;
+        color: var(--ink-muted);
+      }
+
+      .mpasi-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px;
+        margin-bottom: 22px;
+        border-radius: var(--radius-lg);
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .filter-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-chip {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--ink-muted);
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .filter-chip:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+
+      .filter-chip.is-active {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: var(--white);
+      }
+
+      .pick-banner {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 18px 20px;
+        margin-bottom: 22px;
+        border-radius: var(--radius-lg);
+        background: var(--pink-soft);
+        border: 1px solid rgba(236, 72, 153, 0.25);
+      }
+
+      .pick-banner.is-visible {
+        display: flex;
+      }
+
+      .pick-label {
+        font-size: 0.76rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--pink-dark);
+      }
+
+      .pick-title {
+        margin: 2px 0 0;
+        font-family: "Nunito", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .mpasi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .menu-card {
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        border-radius: var(--radius-lg);
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .menu-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .menu-tag {
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 800;
+        background: var(--blue-soft);
+        color: var(--blue);
+      }
+
+      .menu-tag.is-pink {
+        background: var(--pink-soft);
+        color: var(--pink-dark);
+      }
+
+      .menu-card h3 {
+        margin: 0 0 6px;
+        font-family: "Nunito", sans-serif;
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .menu-card p {
+        margin: 0 0 14px;
+        color: var(--ink-muted);
+        font-size: 0.88rem;
+        flex: 1;
+      }
+
+      .menu-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+
+      .menu-texture {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      .btn-copy-sm {
+        padding: 7px 11px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn-copy-sm:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+
+      @media (max-width: 900px) {
+        .mpasi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 580px) {
+        .mpasi-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div class="hub-shell">
-      <header id="globalHeader" class="hub-header"></header>
-      <nav id="globalTabNav" class="hub-tab-nav"></nav>
-      <main class="hub-main">
-        <div class="tool-banner">
-          <i class="fa-solid fa-utensils"></i> Ide Menu MPASI Harian
+    <header class="hub-header">
+      <div id="globalHeader"></div>
+      <nav class="hub-nav" id="globalTabNav" aria-label="Navigasi Tools"></nav>
+    </header>
+
+    <main class="tool-main">
+      <div class="container">
+        <div class="tool-head">
+          <span class="section-kicker">INSPIRASI DAPUR</span>
+          <h1>Ide Menu MPASI Harian</h1>
+          <p>
+            Saring menu berdasarkan fokus gizi atau acak satu ide cepat saat
+            kehabisan inspirasi.
+          </p>
         </div>
-        <div id="ageChips" class="chip-group">
-          <button class="chip active" data-age="all">Semua Usia</button>
-          <button class="chip" data-age="6-8">6–8 Bulan</button>
-          <button class="chip" data-age="9-11">9–11 Bulan</button>
-          <button class="chip" data-age="12+">12+ Bulan</button>
+
+        <div class="mpasi-toolbar">
+          <div
+            class="filter-chips"
+            id="mpasiFilters"
+            role="group"
+            aria-label="Filter fokus MPASI"
+          >
+            <button
+              type="button"
+              class="filter-chip is-active"
+              data-focus="all"
+            >
+              Semua
+            </button>
+            <button type="button" class="filter-chip" data-focus="zat-besi">
+              Zat Besi
+            </button>
+            <button type="button" class="filter-chip" data-focus="bb-booster">
+              BB Booster
+            </button>
+            <button type="button" class="filter-chip" data-focus="anti-gtm">
+              Anti GTM
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="randomMenuBtn"
+            style="padding: 10px 16px"
+          >
+            <i class="fa-solid fa-shuffle"></i>
+            <span>Acak Menu</span>
+          </button>
         </div>
-        <div id="goalChips" class="chip-group">
-          <button class="chip active" data-goal="all">Semua Fokus</button>
-          <button class="chip" data-goal="iron">Tinggi Zat Besi</button>
-          <button class="chip" data-goal="bb">BB Booster</button>
-          <button class="chip" data-goal="gtm">Anti GTM</button>
+
+        <div class="pick-banner" id="randomBanner" aria-live="polite">
+          <div>
+            <span class="pick-label">Pilihan Acak Hari Ini</span>
+            <h2 class="pick-title" id="randomTitle">-</h2>
+          </div>
+          <button type="button" class="btn-copy-sm" id="copyRandomBtn">
+            <i class="fa-regular fa-copy"></i> Salin Resep Singkat
+          </button>
         </div>
-        <button id="pickBtn" class="btn-primary">
-          <i class="fa-solid fa-shuffle"></i> Acak Menu
-        </button>
-        <div
-          id="pickedBox"
-          class="item-card hidden"
-          style="margin-top: 12px"
-        ></div>
-        <p id="countText" style="color: var(--muted); font-size: 0.86rem"></p>
-        <div id="mpasiGrid" class="cards-grid"></div>
-      </main>
-      <footer id="globalFooter" class="hub-footer"></footer>
-    </div>
-    <script src="../assets/js/data.js"></script>
-    <script src="../assets/js/storage.js"></script>
-    <script src="../assets/js/hub.js"></script>
-    <script>
-      initHub({ pageTitle: "MPASI — ParentingInsight", activeKey: "mpasi" });
-      let age = "all",
-        goal = "all",
-        list = [];
-      const ageLabel = (a) =>
-        ({ "6-8": "6–8 Bulan", "9-11": "9–11 Bulan", "12+": "12+ Bulan" })[a] ||
-        a;
-      function render() {
-        const all = PIStorage.getMpasi();
-        list = all.filter(
-          (m) =>
-            (age === "all" || m.age === age) &&
-            (goal === "all" || m.goal === goal),
-        );
-        countText.textContent = `Menampilkan ${list.length} ide menu`;
-        mpasiGrid.innerHTML =
-          list
-            .map(
-              (m, i) => `
-        <article class="item-card">
-          <span class="badge-sage">${esc(ageLabel(m.age))}</span>
-          <span class="badge-terra">${esc(m.goalLabel)}</span>
-          <h3 style="margin:8px 0 4px;">${esc(m.title)}</h3>
-          <p style="margin:0 0 10px;color:var(--muted);font-size:.86rem;">${esc(m.desc)}</p>
-          <button class="btn-secondary" onclick="copyText('${esc(m.title)} — ${esc(m.desc)}', 'Menu disalin!')">Salin</button>
-        </article>`,
-            )
-            .join("") || `<p>Tidak ada menu cocok.</p>`;
-      }
-      ageChips.onclick = (e) => {
-        if (!e.target.dataset.age) return;
-        age = e.target.dataset.age;
-        [...ageChips.children].forEach((b) =>
-          b.classList.toggle("active", b === e.target),
-        );
-        render();
-      };
-      goalChips.onclick = (e) => {
-        if (!e.target.dataset.goal) return;
-        goal = e.target.dataset.goal;
-        [...goalChips.children].forEach((b) =>
-          b.classList.toggle("active", b === e.target),
-        );
-        render();
-      };
-      pickBtn.onclick = () => {
-        if (!list.length) return;
-        const m = list[Math.floor(Math.random() * list.length)];
-        pickedBox.innerHTML = `<strong>Pilihan Acak: ${esc(m.title)}</strong><p style="margin:4px 0 0;color:var(--muted);">${esc(m.desc)}</p>`;
-        pickedBox.classList.remove("hidden");
-      };
-      render();
-    </script>
+
+        <div class="mpasi-grid" id="mpasiGrid"></div>
+      </div>
+    </main>
+
+    <footer class="hub-footer" id="globalFooter"></footer>
+
+    <script src="../assets/js/data.js" defer></script>
+    <script src="../assets/js/storage.js" defer></script>
+    <script src="../assets/js/hub.js" defer></script>
+    <script src="../assets/js/mpasi.js" defer></script>
   </body>
 </html>

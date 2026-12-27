@@ -3,107 +3,240 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Checklist — ParentingInsight</title>
+    <title>Checklist Bayi &amp; Imunisasi — ParentingInsight</title>
+    <meta
+      name="description"
+      content="Checklist praktis perlengkapan tas bayi, perjalanan, dan jadwal imunisasi si Kecil."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="../assets/css/hub.css" />
+    <style>
+      .tool-main {
+        padding: 44px 0 72px;
+      }
+
+      .tool-head {
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto 28px;
+      }
+
+      .tool-head h1 {
+        margin: 6px 0 10px;
+        font-family: "Nunito", "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(1.7rem, 3.6vw, 2.45rem);
+        line-height: 1.18;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .tool-head p {
+        margin: 0;
+        color: var(--ink-muted);
+      }
+
+      .checklist-card {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 24px;
+        border-radius: var(--radius-lg);
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .checklist-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .tab-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tab-pill {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--ink-muted);
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .tab-pill.is-active {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: var(--white);
+      }
+
+      .progress-wrap {
+        margin-bottom: 20px;
+      }
+
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        margin-bottom: 8px;
+      }
+
+      .progress-bar {
+        height: 10px;
+        border-radius: 999px;
+        background: var(--blue-soft);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0;
+        border-radius: 999px;
+        background: var(--pink);
+        transition: width 0.2s ease;
+      }
+
+      .check-list {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .check-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 15px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line);
+        background: var(--white);
+        cursor: pointer;
+        transition:
+          border-color 0.15s ease,
+          background-color 0.15s ease;
+      }
+
+      .check-item:hover {
+        border-color: var(--blue);
+      }
+
+      .check-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--blue);
+        cursor: pointer;
+      }
+
+      .check-item.is-done span {
+        text-decoration: line-through;
+        color: var(--ink-muted);
+      }
+
+      .check-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: space-between;
+      }
+    </style>
   </head>
   <body>
-    <div class="hub-shell">
-      <header id="globalHeader" class="hub-header"></header>
-      <nav id="globalTabNav" class="hub-tab-nav"></nav>
-      <main class="hub-main">
-        <div class="tool-banner">
-          <i class="fa-solid fa-clipboard-check"></i> Checklist Praktis Si Kecil
+    <header class="hub-header">
+      <div id="globalHeader"></div>
+      <nav class="hub-nav" id="globalTabNav" aria-label="Navigasi Tools"></nav>
+    </header>
+
+    <main class="tool-main">
+      <div class="container">
+        <div class="tool-head">
+          <span class="section-kicker">PERSIAPAN HARIAN</span>
+          <h1>Checklist Bayi &amp; Imunisasi</h1>
+          <p>
+            Centang perlengkapan yang sudah siap. Progres tersimpan otomatis di
+            browser perangkat ini.
+          </p>
         </div>
-        <div id="catChips" class="chip-group">
-          <button class="chip active" data-cat="diaper">Tas Diaper</button>
-          <button class="chip" data-cat="immunization">Imunisasi Dasar</button>
-        </div>
-        <p id="progressText" style="font-weight: 700"></p>
-        <form id="addForm" style="display: flex; gap: 8px; margin-bottom: 12px">
-          <input
-            id="itemInput"
-            required
-            placeholder="Tambah item baru..."
-            style="
-              flex: 1;
-              padding: 10px 12px;
-              border-radius: 12px;
-              border: 1px solid var(--border);
-            "
-          />
-          <button class="btn-primary" type="submit">Tambah</button>
-        </form>
-        <div id="listBox"></div>
-        <div style="display: flex; gap: 8px; margin-top: 12px">
-          <button id="resetCheck" class="btn-secondary">Reset Centang</button>
-        </div>
-      </main>
-      <footer id="globalFooter" class="hub-footer"></footer>
-    </div>
-    <script src="../assets/js/data.js"></script>
-    <script src="../assets/js/storage.js"></script>
-    <script src="../assets/js/hub.js"></script>
-    <script>
-      initHub({
-        pageTitle: "Checklist — ParentingInsight",
-        activeKey: "checklist",
-      });
-      let cat = "diaper";
-      function render() {
-        const items = PIStorage.getChecklist(cat);
-        const done = items.filter((i) => i.done).length;
-        progressText.textContent = `${done} dari ${items.length} selesai`;
-        listBox.innerHTML = items
-          .map(
-            (i) => `
-        <label class="check-row ${i.done ? "done" : ""}">
-          <span style="display:flex;align-items:center;gap:10px;">
-            <input type="checkbox" ${i.done ? "checked" : ""} onchange="toggleItem('${i.id}')" />
-            <span>${esc(i.text)}</span>
-          </span>
-        </label>`,
-          )
-          .join("");
-      }
-      window.toggleItem = (id) => {
-        const items = PIStorage.getChecklist(cat).map((i) =>
-          i.id === id ? { ...i, done: !i.done } : i,
-        );
-        PIStorage.setChecklist(cat, items);
-        render();
-      };
-      addForm.onsubmit = (e) => {
-        e.preventDefault();
-        const items = PIStorage.getChecklist(cat);
-        items.push({
-          id: "c" + Date.now(),
-          text: itemInput.value.trim(),
-          done: false,
-        });
-        PIStorage.setChecklist(cat, items);
-        itemInput.value = "";
-        render();
-      };
-      resetCheck.onclick = () => {
-        PIStorage.setChecklist(
-          cat,
-          PIStorage.getChecklist(cat).map((i) => ({ ...i, done: false })),
-        );
-        render();
-      };
-      catChips.onclick = (e) => {
-        if (!e.target.dataset.cat) return;
-        cat = e.target.dataset.cat;
-        [...catChips.children].forEach((b) =>
-          b.classList.toggle("active", b === e.target),
-        );
-        render();
-      };
-      render();
-    </script>
+
+        <section class="checklist-card">
+          <div class="checklist-top">
+            <div
+              class="tab-pills"
+              id="checklistTabs"
+              role="group"
+              aria-label="Kategori checklist"
+            >
+              <button
+                type="button"
+                class="tab-pill is-active"
+                data-cat="diaper"
+              >
+                Tas Bayi
+              </button>
+              <button type="button" class="tab-pill" data-cat="vaccine">
+                Imunisasi
+              </button>
+            </div>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="resetChecklistBtn"
+              style="padding: 8px 14px; font-size: 0.84rem"
+            >
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="checklistLabel">0 dari 0 selesai</span>
+              <span id="checklistPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="checklistFill"></div>
+            </div>
+          </div>
+
+          <div class="check-list" id="checklistItems"></div>
+
+          <div class="check-actions">
+            <button type="button" class="btn btn-primary" id="copyChecklistBtn">
+              <i class="fa-regular fa-copy"></i>
+              <span>Salin Daftar</span>
+            </button>
+            <a href="./calm.html" class="btn btn-secondary">
+              <span>Buka Calm Corner</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="hub-footer" id="globalFooter"></footer>
+
+    <script src="../assets/js/data.js" defer></script>
+    <script src="../assets/js/storage.js" defer></script>
+    <script src="../assets/js/hub.js" defer></script>
+    <script src="../assets/js/checklist.js" defer></script>
   </body>
 </html>

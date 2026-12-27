@@ -1,45 +1,264 @@
-<!-- pages/calm.html -->
 <!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <title>Calm Card</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calm Corner — ParentingInsight</title>
+    <meta
+      name="description"
+      content="Ruang jeda cepat untuk Bunda & Ayah: latihan napas singkat dan kalimat penenang saat anak tantrum atau GTM."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="../assets/css/hub.css" />
+    <style>
+      .tool-main {
+        padding: 44px 0 72px;
+      }
+
+      .tool-head {
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto 28px;
+      }
+
+      .tool-head h1 {
+        margin: 6px 0 10px;
+        font-family: "Nunito", "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(1.7rem, 3.6vw, 2.45rem);
+        line-height: 1.18;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .tool-head p {
+        margin: 0;
+        color: var(--ink-muted);
+      }
+
+      .breath-card {
+        max-width: 780px;
+        margin: 0 auto 24px;
+        padding: 24px;
+        border-radius: var(--radius-lg);
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-soft);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .breath-status {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .breath-orb {
+        width: 58px;
+        height: 58px;
+        border-radius: 999px;
+        background: var(--blue-soft);
+        color: var(--blue);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 0.92rem;
+        transition:
+          transform 0.8s ease,
+          background-color 0.4s ease,
+          color 0.4s ease;
+      }
+
+      .breath-orb.is-inhale {
+        transform: scale(1.18);
+        background: var(--blue);
+        color: var(--white);
+      }
+
+      .breath-orb.is-exhale {
+        transform: scale(0.92);
+        background: var(--pink-soft);
+        color: var(--pink-dark);
+      }
+
+      .calm-filters {
+        max-width: 780px;
+        margin: 0 auto 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-chip {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--ink-muted);
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .filter-chip.is-active {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: var(--white);
+      }
+
+      .script-grid {
+        max-width: 780px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .script-card {
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        border-radius: var(--radius-lg);
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .script-tag {
+        align-self: flex-start;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--pink-soft);
+        color: var(--pink-dark);
+        font-size: 0.74rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+
+      .script-quote {
+        margin: 0 0 16px;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--ink);
+        flex: 1;
+      }
+
+      .script-foot {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .btn-copy-sm {
+        padding: 7px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn-copy-sm:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+
+      @media (max-width: 640px) {
+        .script-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div class="hub-shell">
-      <header id="globalHeader" class="hub-header"></header>
-      <nav id="globalTabNav" class="hub-tab-nav"></nav>
-      <main class="hub-main">
-        <div class="tool-banner">
-          <i class="fa-solid fa-heart"></i> Parenting Calm Card
+    <header class="hub-header">
+      <div id="globalHeader"></div>
+      <nav class="hub-nav" id="globalTabNav" aria-label="Navigasi Tools"></nav>
+    </header>
+
+    <main class="tool-main">
+      <div class="container">
+        <div class="tool-head">
+          <span class="section-kicker">JEDA EMOSI ORANG TUA</span>
+          <h1>Calm Corner</h1>
+          <p>
+            Ambil napas 60 detik dulu sebelum merespons. Pilih kalimat yang
+            paling sesuai dengan situasi anak saat ini.
+          </p>
         </div>
-        <button id="nextCard" class="btn-primary">Tarik Kartu Lain</button>
-        <div id="cardBox" class="item-card" style="margin-top: 12px"></div>
-      </main>
-      <footer id="globalFooter" class="hub-footer"></footer>
-    </div>
-    <script src="../assets/js/data.js"></script>
-    <script src="../assets/js/storage.js"></script>
-    <script src="../assets/js/hub.js"></script>
-    <script>
-      initHub({ activeKey: "calm" });
-      let idx = 0;
-      const cards = PI_SEED_DATA.calmCards;
-      function show() {
-        const c = cards[idx % cards.length];
-        cardBox.innerHTML = `<span class="badge-sage">${esc(c.label)}</span><h3 style="margin:8px 0;">"${esc(c.quote)}"</h3><p><b>Jeda:</b> ${esc(c.pause)}</p><p><b>Kalimat:</b> ${esc(c.say)}</p><button class="btn-secondary" onclick="copyText('${esc(c.quote)}', 'Kartu disalin!')">Salin Story IG</button>`;
-      }
-      nextCard.onclick = () => {
-        idx++;
-        show();
-      };
-      show();
-    </script>
+
+        <section class="breath-card">
+          <div class="breath-status">
+            <div class="breath-orb" id="breathOrb">4-4</div>
+            <div>
+              <strong
+                id="breathLabel"
+                style="
+                  display: block;
+                  font-family: &quot;Nunito&quot;, sans-serif;
+                  font-size: 1.05rem;
+                "
+              >
+                Siap mulai jeda napas
+              </strong>
+              <span
+                id="breathHint"
+                style="color: var(--ink-muted); font-size: 0.88rem"
+              >
+                Tarik napas 4 detik, hembuskan perlahan 4 detik.
+              </span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="toggleBreathBtn">
+            <i class="fa-solid fa-wind"></i>
+            <span>Mulai Jeda</span>
+          </button>
+        </section>
+
+        <div
+          class="calm-filters"
+          id="calmFilters"
+          role="group"
+          aria-label="Filter situasi"
+        >
+          <button type="button" class="filter-chip is-active" data-topic="all">
+            Semua
+          </button>
+          <button type="button" class="filter-chip" data-topic="tantrum">
+            Tantrum
+          </button>
+          <button type="button" class="filter-chip" data-topic="gtm">
+            Susah Makan
+          </button>
+          <button type="button" class="filter-chip" data-topic="burnout">
+            Orang Tua Lelah
+          </button>
+        </div>
+
+        <div class="script-grid" id="calmGrid"></div>
+      </div>
+    </main>
+
+    <footer class="hub-footer" id="globalFooter"></footer>
+
+    <script src="../assets/js/data.js" defer></script>
+    <script src="../assets/js/storage.js" defer></script>
+    <script src="../assets/js/hub.js" defer></script>
+    <script src="../assets/js/calm.js" defer></script>
   </body>
 </html>
